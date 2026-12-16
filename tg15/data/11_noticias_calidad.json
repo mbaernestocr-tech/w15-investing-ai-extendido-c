@@ -1,47 +1,47 @@
 {
  "version": "1.0",
- "fecha_generacion": "2026-12-15",
- "generado_utc": "2026-12-15T17:04:07.298510+00:00",
+ "fecha_generacion": "2026-12-16",
+ "generado_utc": "2026-12-16T10:21:17.361244+00:00",
  "descripcion": "Calidad de las noticias por activo (TG15 Grupo C, Misión 1). Foto del día; no es un tablero en vivo.",
  "fuentes": {
-  "StockTwits": 765,
-  "Google News RSS": 542,
-  "Yahoo Finance RSS": 467,
-  "Bing News RSS": 195,
-  "Hacker News": 135,
-  "Seeking Alpha RSS": 25,
-  "CNBC Investing RSS": 9,
-  "MarketWatch RSS": 2,
+  "StockTwits": 753,
+  "Google News RSS": 564,
+  "Yahoo Finance RSS": 454,
+  "Bing News RSS": 208,
+  "Hacker News": 136,
+  "GDELT DOC 2.0": 25,
+  "Seeking Alpha RSS": 23,
+  "CNBC Investing RSS": 10,
   "CNBC RSS": 2
  },
  "registro_fuentes": [
   [
    "Yahoo Finance RSS",
    "AAPL",
+   "18"
+  ],
+  [
+   "Google News RSS",
+   "AAPL",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "AAPL",
+   "12"
+  ],
+  [
+   "StockTwits",
+   "AAPL",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "MSFT",
    "17"
   ],
   [
    "Google News RSS",
-   "AAPL",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "AAPL",
-   "12"
-  ],
-  [
-   "StockTwits",
-   "AAPL",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "MSFT",
-   "19"
-  ],
-  [
-   "Google News RSS",
    "MSFT",
    "25"
   ],
@@ -58,7 +58,7 @@
   [
    "Yahoo Finance RSS",
    "GOOGL",
-   "19"
+   "18"
   ],
   [
    "Google News RSS",
@@ -78,30 +78,30 @@
   [
    "Yahoo Finance RSS",
    "AMZN",
+   "17"
+  ],
+  [
+   "Google News RSS",
+   "AMZN",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "AMZN",
+   "11"
+  ],
+  [
+   "StockTwits",
+   "AMZN",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "NVDA",
    "20"
   ],
   [
    "Google News RSS",
-   "AMZN",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "AMZN",
-   "11"
-  ],
-  [
-   "StockTwits",
-   "AMZN",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "NVDA",
-   "19"
-  ],
-  [
-   "Google News RSS",
    "NVDA",
    "25"
   ],
@@ -118,7 +118,7 @@
   [
    "Yahoo Finance RSS",
    "META",
-   "18"
+   "17"
   ],
   [
    "Google News RSS",
@@ -138,7 +138,7 @@
   [
    "Yahoo Finance RSS",
    "TSLA",
-   "18"
+   "15"
   ],
   [
    "Google News RSS",
@@ -148,7 +148,7 @@
   [
    "Bing News RSS",
    "TSLA",
-   "11"
+   "12"
   ],
   [
    "StockTwits",
@@ -168,70 +168,70 @@
   [
    "Bing News RSS",
    "BVN",
-   "10"
-  ],
-  [
-   "StockTwits",
-   "BVN",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "FSM",
-   "19"
-  ],
-  [
-   "Google News RSS",
-   "FSM",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "FSM",
-   "11"
-  ],
-  [
-   "StockTwits",
-   "FSM",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "SCCO",
-   "20"
-  ],
-  [
-   "Google News RSS",
-   "SCCO",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "SCCO",
-   "11"
-  ],
-  [
-   "StockTwits",
-   "SCCO",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "BHP",
-   "18"
-  ],
-  [
-   "Google News RSS",
-   "BHP",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "BHP",
    "9"
   ],
   [
    "StockTwits",
+   "BVN",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "FSM",
+   "19"
+  ],
+  [
+   "Google News RSS",
+   "FSM",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "FSM",
+   "11"
+  ],
+  [
+   "StockTwits",
+   "FSM",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "SCCO",
+   "20"
+  ],
+  [
+   "Google News RSS",
+   "SCCO",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "SCCO",
+   "10"
+  ],
+  [
+   "StockTwits",
+   "SCCO",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "BHP",
+   "18"
+  ],
+  [
+   "Google News RSS",
+   "BHP",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "BHP",
+   "10"
+  ],
+  [
+   "StockTwits",
    "BHP",
    "30"
   ],
@@ -248,7 +248,7 @@
   [
    "Bing News RSS",
    "B",
-   "11"
+   "12"
   ],
   [
    "StockTwits",
@@ -258,7 +258,7 @@
   [
    "Yahoo Finance RSS",
    "XLK",
-   "20"
+   "19"
   ],
   [
    "Google News RSS",
@@ -268,7 +268,7 @@
   [
    "Bing News RSS",
    "XLK",
-   "11"
+   "10"
   ],
   [
    "StockTwits",
@@ -278,7 +278,7 @@
   [
    "Yahoo Finance RSS",
    "XLF",
-   "17"
+   "16"
   ],
   [
    "Google News RSS",
@@ -298,7 +298,7 @@
   [
    "Yahoo Finance RSS",
    "XLE",
-   "19"
+   "18"
   ],
   [
    "Google News RSS",
@@ -308,7 +308,7 @@
   [
    "Bing News RSS",
    "XLE",
-   "10"
+   "11"
   ],
   [
    "StockTwits",
@@ -318,7 +318,7 @@
   [
    "Yahoo Finance RSS",
    "XLV",
-   "17"
+   "18"
   ],
   [
    "Google News RSS",
@@ -338,7 +338,7 @@
   [
    "Yahoo Finance RSS",
    "XLY",
-   "17"
+   "16"
   ],
   [
    "Google News RSS",
@@ -348,50 +348,50 @@
   [
    "Bing News RSS",
    "XLY",
-   "7"
-  ],
-  [
-   "StockTwits",
-   "XLY",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "XLP",
-   "17"
-  ],
-  [
-   "Google News RSS",
-   "XLP",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "XLP",
-   "10"
-  ],
-  [
-   "StockTwits",
-   "XLP",
-   "30"
-  ],
-  [
-   "Yahoo Finance RSS",
-   "XLI",
-   "20"
-  ],
-  [
-   "Google News RSS",
-   "XLI",
-   "25"
-  ],
-  [
-   "Bing News RSS",
-   "XLI",
    "6"
   ],
   [
    "StockTwits",
+   "XLY",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "XLP",
+   "17"
+  ],
+  [
+   "Google News RSS",
+   "XLP",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "XLP",
+   "11"
+  ],
+  [
+   "StockTwits",
+   "XLP",
+   "30"
+  ],
+  [
+   "Yahoo Finance RSS",
+   "XLI",
+   "20"
+  ],
+  [
+   "Google News RSS",
+   "XLI",
+   "25"
+  ],
+  [
+   "Bing News RSS",
+   "XLI",
+   "5"
+  ],
+  [
+   "StockTwits",
    "XLI",
    "30"
   ],
@@ -428,7 +428,7 @@
   [
    "Bing News RSS",
    "XLB",
-   "5"
+   "6"
   ],
   [
    "StockTwits",
@@ -438,7 +438,7 @@
   [
    "Yahoo Finance RSS",
    "XLRE",
-   "17"
+   "16"
   ],
   [
    "Google News RSS",
@@ -448,7 +448,7 @@
   [
    "Bing News RSS",
    "XLRE",
-   "8"
+   "10"
   ],
   [
    "StockTwits",
@@ -488,7 +488,7 @@
   [
    "Bing News RSS",
    "SPY",
-   "2"
+   "12"
   ],
   [
    "StockTwits",
@@ -498,12 +498,12 @@
   [
    "Yahoo Finance RSS",
    "QQQ",
-   "20"
+   "19"
   ],
   [
    "Google News RSS",
    "QQQ",
-   "0"
+   "25"
   ],
   [
    "Bing News RSS",
@@ -523,12 +523,12 @@
   [
    "Google News RSS",
    "EPU",
-   "21"
+   "22"
   ],
   [
    "Bing News RSS",
    "EPU",
-   "5"
+   "7"
   ],
   [
    "StockTwits",
@@ -583,7 +583,7 @@
   [
    "GDELT DOC 2.0",
    "TSLA",
-   "HTTP 429"
+   "25"
   ],
   [
    "GDELT DOC 2.0",
@@ -603,7 +603,7 @@
   [
    "MarketWatch RSS",
    "(general)",
-   "10 entradas, 2 asignadas"
+   "10 entradas, 1 asignadas"
   ],
   [
    "CNBC RSS",
@@ -613,12 +613,12 @@
   [
    "CNBC Investing RSS",
    "(general)",
-   "30 entradas, 9 asignadas"
+   "30 entradas, 12 asignadas"
   ],
   [
    "Seeking Alpha RSS",
    "(general)",
-   "30 entradas, 26 asignadas"
+   "30 entradas, 25 asignadas"
   ],
   [
    "SEC EDGAR",
@@ -684,44 +684,36 @@
   }
  },
  "deduplicacion": {
-  "documentos_crudos": 2275,
-  "regla_titulo_exacto": 2215,
-  "regla_coseno_0_9": 2142,
-  "eliminados_solo_por_coseno": 73,
+  "documentos_crudos": 2329,
+  "regla_titulo_exacto": 2259,
+  "regla_coseno_0_9": 2175,
+  "eliminados_solo_por_coseno": 84,
   "umbral_coseno": 0.9,
   "vectorizador": "TF-IDF de unigramas sobre el título normalizado, min_df = 1, dentro de cada activo",
   "ejemplos": [
    {
     "ticker": "AAPL",
-    "conservado": "What Citi Sees in Apple (AAPL) Amid Smartphone Market Pressure",
-    "eliminado": "What Citi Sees in Apple (AAPL) Amid Smartphone Market Pressure - Yahoo Finance",
+    "conservado": "Here's Why Apple (AAPL) Fell More Than Broader Market",
+    "eliminado": "Here's Why Apple (AAPL) Fell More Than Broader Market - Yahoo Finance",
     "fuente_conservado": "Yahoo Finance RSS",
     "fuente_eliminado": "Google News RSS",
-    "coseno": 0.922
+    "coseno": 0.921
    },
    {
     "ticker": "AAPL",
-    "conservado": "Apple (AAPL): Disciplined CapEx Strategy and Double-Digit Segment Growth Drive Rebound",
-    "eliminado": "Apple (AAPL): Disciplined CapEx Strategy and Double-Digit Segment Growth Drive Rebound - Yahoo Finance",
+    "conservado": "What Is Apple (AAPL) Planning With Six IPhones, Smart Glasses And Houston Assembly?",
+    "eliminado": "What Is Apple (AAPL) Planning With Six IPhones, Smart Glasses And Houston Assembly? - Yahoo Finance",
     "fuente_conservado": "Yahoo Finance RSS",
     "fuente_eliminado": "Google News RSS",
-    "coseno": 0.95
+    "coseno": 0.948
    },
    {
     "ticker": "AAPL",
-    "conservado": "This Will Be Apple's Stock Price by the End of 2027, According to Wall Street (Hint: It May Shock You) - Yahoo Finance",
+    "conservado": "This Will Be Apple's Stock Price by the End of 2027, According to Wall Street (Hint: It May Shock You) - The Motley Fool",
     "eliminado": "This Will Be Apple's Stock Price by the End of 2027, According to Wall Street (Hint: It May Shock You)",
     "fuente_conservado": "Google News RSS",
     "fuente_eliminado": "Bing News RSS",
-    "coseno": 0.955
-   },
-   {
-    "ticker": "AAPL",
-    "conservado": "Apple Stock Breaks Key Support: Is AAPL Heading Toward $300? - Coinpedia",
-    "eliminado": "Apple Stock Breaks Key Support: Is AAPL Heading Toward $300?",
-    "fuente_conservado": "Google News RSS",
-    "fuente_eliminado": "Bing News RSS",
-    "coseno": 0.921
+    "coseno": 0.925
    },
    {
     "ticker": "AAPL",
@@ -729,7 +721,15 @@
     "eliminado": "Apple Stock Could Outperform Again In 2027 Despite Smartphone Market Pressure, Citi Says — Raises AAPL Price Target",
     "fuente_conservado": "Google News RSS",
     "fuente_eliminado": "Bing News RSS",
-    "coseno": 0.977
+    "coseno": 0.979
+   },
+   {
+    "ticker": "AAPL",
+    "conservado": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027 - Yahoo Finance",
+    "eliminado": "Prediction: Apple Stock Will Be Worth This Much by the End of 2027",
+    "fuente_conservado": "Google News RSS",
+    "fuente_eliminado": "Bing News RSS",
+    "coseno": 0.933
    },
    {
     "ticker": "AAPL",
@@ -737,14 +737,14 @@
     "eliminado": "Apple stock is not cheap. Why it's still worth it in a market looking for value",
     "fuente_conservado": "Google News RSS",
     "fuente_eliminado": "Bing News RSS",
-    "coseno": 0.945
+    "coseno": 0.956
    }
   ]
  },
  "ultimos_7_dias": {
-  "documentos": 1323,
+  "documentos": 1332,
   "fuente_principal": "StockTwits",
-  "pct_fuente_principal": 41.0
+  "pct_fuente_principal": 39.6
  },
  "umbral_baja_confianza": 20,
  "activos_grupo_c": [
@@ -758,32 +758,32 @@
  "activos": [
   {
    "ticker": "AAPL",
-   "documentos": 98,
+   "documentos": 101,
    "fuentes": 7,
-   "pct_repeticion": 7.5,
-   "pct_ultimos_7_dias": 95.9,
+   "pct_repeticion": 7.3,
+   "pct_ultimos_7_dias": 95.0,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 31.9,
+   "pct_fuente_principal_7d": 31.2,
    "baja_confianza": false,
    "grupo_c": true
   },
   {
    "ticker": "AMZN",
-   "documentos": 104,
-   "fuentes": 9,
-   "pct_repeticion": 6.3,
-   "pct_ultimos_7_dias": 96.2,
+   "documentos": 99,
+   "fuentes": 7,
+   "pct_repeticion": 7.5,
+   "pct_ultimos_7_dias": 94.9,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 30.0,
+   "pct_fuente_principal_7d": 30.9,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "B",
-   "documentos": 81,
+   "documentos": 82,
    "fuentes": 4,
-   "pct_repeticion": 3.6,
-   "pct_ultimos_7_dias": 66.7,
+   "pct_repeticion": 3.5,
+   "pct_ultimos_7_dias": 65.9,
    "fuente_principal_7d": "StockTwits",
    "pct_fuente_principal_7d": 55.6,
    "baja_confianza": false,
@@ -791,32 +791,32 @@
   },
   {
    "ticker": "BHP",
-   "documentos": 77,
+   "documentos": 79,
    "fuentes": 4,
-   "pct_repeticion": 6.1,
-   "pct_ultimos_7_dias": 29.9,
+   "pct_repeticion": 4.8,
+   "pct_ultimos_7_dias": 32.9,
    "fuente_principal_7d": "Yahoo Finance RSS",
-   "pct_fuente_principal_7d": 78.3,
+   "pct_fuente_principal_7d": 69.2,
    "baja_confianza": false,
    "grupo_c": true
   },
   {
    "ticker": "BVN",
-   "documentos": 55,
+   "documentos": 54,
    "fuentes": 3,
-   "pct_repeticion": 3.5,
-   "pct_ultimos_7_dias": 1.8,
-   "fuente_principal_7d": "Yahoo Finance RSS",
-   "pct_fuente_principal_7d": 100.0,
+   "pct_repeticion": 3.6,
+   "pct_ultimos_7_dias": 0.0,
+   "fuente_principal_7d": "",
+   "pct_fuente_principal_7d": 0.0,
    "baja_confianza": false,
    "grupo_c": true
   },
   {
    "ticker": "EPU",
-   "documentos": 59,
+   "documentos": 62,
    "fuentes": 4,
-   "pct_repeticion": 1.7,
-   "pct_ultimos_7_dias": 6.8,
+   "pct_repeticion": 1.6,
+   "pct_ultimos_7_dias": 6.5,
    "fuente_principal_7d": "Google News RSS",
    "pct_fuente_principal_7d": 50.0,
    "baja_confianza": false,
@@ -824,12 +824,12 @@
   },
   {
    "ticker": "FSM",
-   "documentos": 78,
+   "documentos": 79,
    "fuentes": 4,
-   "pct_repeticion": 8.2,
-   "pct_ultimos_7_dias": 17.9,
-   "fuente_principal_7d": "Yahoo Finance RSS",
-   "pct_fuente_principal_7d": 28.6,
+   "pct_repeticion": 7.1,
+   "pct_ultimos_7_dias": 20.3,
+   "fuente_principal_7d": "Google News RSS",
+   "pct_fuente_principal_7d": 31.2,
    "baja_confianza": false,
    "grupo_c": true
   },
@@ -837,7 +837,7 @@
    "ticker": "GOOGL",
    "documentos": 95,
    "fuentes": 5,
-   "pct_repeticion": 10.4,
+   "pct_repeticion": 9.5,
    "pct_ultimos_7_dias": 76.8,
    "fuente_principal_7d": "StockTwits",
    "pct_fuente_principal_7d": 39.7,
@@ -846,78 +846,78 @@
   },
   {
    "ticker": "META",
-   "documentos": 98,
+   "documentos": 99,
    "fuentes": 5,
-   "pct_repeticion": 6.7,
-   "pct_ultimos_7_dias": 73.5,
+   "pct_repeticion": 4.8,
+   "pct_ultimos_7_dias": 71.7,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 40.3,
+   "pct_fuente_principal_7d": 42.3,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "MSFT",
-   "documentos": 101,
+   "documentos": 99,
    "fuentes": 7,
-   "pct_repeticion": 6.5,
-   "pct_ultimos_7_dias": 91.1,
+   "pct_repeticion": 7.5,
+   "pct_ultimos_7_dias": 94.9,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 32.6,
+   "pct_fuente_principal_7d": 30.9,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "NVDA",
-   "documentos": 126,
-   "fuentes": 8,
-   "pct_repeticion": 5.3,
-   "pct_ultimos_7_dias": 100.0,
+   "documentos": 120,
+   "fuentes": 7,
+   "pct_repeticion": 9.8,
+   "pct_ultimos_7_dias": 99.2,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 23.8,
+   "pct_fuente_principal_7d": 21.8,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "QQQ",
-   "documentos": 62,
-   "fuentes": 4,
-   "pct_repeticion": 1.6,
-   "pct_ultimos_7_dias": 98.4,
+   "documentos": 82,
+   "fuentes": 5,
+   "pct_repeticion": 5.7,
+   "pct_ultimos_7_dias": 97.6,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 49.2,
+   "pct_fuente_principal_7d": 32.5,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "SCCO",
-   "documentos": 75,
+   "documentos": 73,
    "fuentes": 4,
-   "pct_repeticion": 12.8,
-   "pct_ultimos_7_dias": 36.0,
+   "pct_repeticion": 14.1,
+   "pct_ultimos_7_dias": 32.9,
    "fuente_principal_7d": "Google News RSS",
-   "pct_fuente_principal_7d": 55.6,
+   "pct_fuente_principal_7d": 45.8,
    "baja_confianza": false,
    "grupo_c": true
   },
   {
    "ticker": "SPY",
-   "documentos": 71,
+   "documentos": 79,
    "fuentes": 5,
-   "pct_repeticion": 9.0,
+   "pct_repeticion": 10.2,
    "pct_ultimos_7_dias": 100.0,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 39.4,
+   "pct_fuente_principal_7d": 38.0,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "TSLA",
-   "documentos": 96,
-   "fuentes": 6,
-   "pct_repeticion": 8.6,
-   "pct_ultimos_7_dias": 99.0,
+   "documentos": 113,
+   "fuentes": 7,
+   "pct_repeticion": 11.7,
+   "pct_ultimos_7_dias": 81.4,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 31.6,
+   "pct_fuente_principal_7d": 28.3,
    "baja_confianza": false,
    "grupo_c": false
   },
@@ -925,7 +925,7 @@
    "ticker": "XLB",
    "documentos": 75,
    "fuentes": 4,
-   "pct_repeticion": 6.2,
+   "pct_repeticion": 7.4,
    "pct_ultimos_7_dias": 14.7,
    "fuente_principal_7d": "Yahoo Finance RSS",
    "pct_fuente_principal_7d": 36.4,
@@ -934,20 +934,31 @@
   },
   {
    "ticker": "XLC",
-   "documentos": 77,
+   "documentos": 75,
    "fuentes": 4,
-   "pct_repeticion": 6.1,
-   "pct_ultimos_7_dias": 29.9,
+   "pct_repeticion": 8.5,
+   "pct_ultimos_7_dias": 29.3,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 60.9,
+   "pct_fuente_principal_7d": 68.2,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "XLE",
+   "documentos": 81,
+   "fuentes": 4,
+   "pct_repeticion": 3.6,
+   "pct_ultimos_7_dias": 65.4,
+   "fuente_principal_7d": "StockTwits",
+   "pct_fuente_principal_7d": 54.7,
+   "baja_confianza": false,
+   "grupo_c": false
+  },
+  {
+   "ticker": "XLF",
    "documentos": 80,
    "fuentes": 4,
-   "pct_repeticion": 4.8,
+   "pct_repeticion": 3.6,
    "pct_ultimos_7_dias": 68.8,
    "fuente_principal_7d": "StockTwits",
    "pct_fuente_principal_7d": 54.5,
@@ -955,46 +966,35 @@
    "grupo_c": false
   },
   {
-   "ticker": "XLF",
-   "documentos": 81,
-   "fuentes": 4,
-   "pct_repeticion": 3.6,
-   "pct_ultimos_7_dias": 70.4,
-   "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 52.6,
-   "baja_confianza": false,
-   "grupo_c": false
-  },
-  {
    "ticker": "XLI",
-   "documentos": 75,
+   "documentos": 73,
    "fuentes": 4,
-   "pct_repeticion": 7.4,
-   "pct_ultimos_7_dias": 40.0,
+   "pct_repeticion": 8.8,
+   "pct_ultimos_7_dias": 41.1,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 83.3,
+   "pct_fuente_principal_7d": 76.7,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "XLK",
-   "documentos": 84,
+   "documentos": 79,
    "fuentes": 4,
-   "pct_repeticion": 2.3,
-   "pct_ultimos_7_dias": 72.6,
+   "pct_repeticion": 6.0,
+   "pct_ultimos_7_dias": 72.2,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 49.2,
+   "pct_fuente_principal_7d": 49.1,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "XLP",
-   "documentos": 78,
+   "documentos": 79,
    "fuentes": 4,
-   "pct_repeticion": 4.9,
-   "pct_ultimos_7_dias": 60.3,
+   "pct_repeticion": 4.8,
+   "pct_ultimos_7_dias": 60.8,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 63.8,
+   "pct_fuente_principal_7d": 62.5,
    "baja_confianza": false,
    "grupo_c": false
   },
@@ -1002,7 +1002,7 @@
    "ticker": "XLRE",
    "documentos": 79,
    "fuentes": 4,
-   "pct_repeticion": 1.2,
+   "pct_repeticion": 2.5,
    "pct_ultimos_7_dias": 40.5,
    "fuente_principal_7d": "StockTwits",
    "pct_fuente_principal_7d": 53.1,
@@ -1011,34 +1011,34 @@
   },
   {
    "ticker": "XLU",
-   "documentos": 83,
+   "documentos": 81,
    "fuentes": 4,
-   "pct_repeticion": 2.4,
-   "pct_ultimos_7_dias": 28.9,
+   "pct_repeticion": 4.7,
+   "pct_ultimos_7_dias": 28.4,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 58.3,
+   "pct_fuente_principal_7d": 60.9,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "XLV",
-   "documentos": 77,
+   "documentos": 82,
    "fuentes": 4,
-   "pct_repeticion": 7.2,
-   "pct_ultimos_7_dias": 55.8,
+   "pct_repeticion": 2.4,
+   "pct_ultimos_7_dias": 56.1,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 65.1,
+   "pct_fuente_principal_7d": 65.2,
    "baja_confianza": false,
    "grupo_c": false
   },
   {
    "ticker": "XLY",
-   "documentos": 77,
+   "documentos": 75,
    "fuentes": 4,
-   "pct_repeticion": 2.5,
-   "pct_ultimos_7_dias": 42.9,
+   "pct_repeticion": 2.6,
+   "pct_ultimos_7_dias": 44.0,
    "fuente_principal_7d": "StockTwits",
-   "pct_fuente_principal_7d": 51.5,
+   "pct_fuente_principal_7d": 48.5,
    "baja_confianza": false,
    "grupo_c": false
   }

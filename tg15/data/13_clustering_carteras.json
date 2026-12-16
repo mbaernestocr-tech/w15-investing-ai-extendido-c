@@ -2,7 +2,7 @@
  "version": "1.0",
  "fecha_datos_sistema": "2026-12-14",
  "fecha_carteras": "2026-12-15",
- "generado_utc": "2026-12-15T17:05:36+00:00",
+ "generado_utc": "2026-12-16T10:22:52+00:00",
  "metodo": "Distancia sqrt(0,5(1-rho)) de 04_matriz_correlacion_covarianza.json, enlace promedio (UPGMA), corte por distancia.",
  "cortes": [
   0.3,
