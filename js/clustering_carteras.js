@@ -20,7 +20,7 @@
   /** Carteras del sistema + quinta de pesos iguales. Devuelve [{id, pesos{ticker: peso}, origen}] con pesos que suman 1. */
   function carterasSistema(c04, c07, c08) {
     const lista = [];
-    const norm = p => { const s = Object.values(p).reduce((a, b) => a + b, 0); const o = {}; Object.keys(p).forEach(k => { if (p[k] > 1e-9) o[k] = p[k] / s; }); return o; };
+    const norm = p => { const k0 = Object.keys(p).filter(k => p[k] > 1e-9); const s = k0.reduce((a, k) => a + p[k], 0); const o = {}; k0.forEach(k => { o[k] = p[k] / s; }); return o; };
     (c08 && c08.niveles || []).forEach(nv => { const p = {}; nv.detalle_activos.forEach(a => { p[a.ticker] = a.peso_pct / 100; }); lista.push({ id: nv.nivel, pesos: norm(p), origen: "08" }); });
     const mk = c07 && (c07.markowitz_elegibles || []).slice().sort((a, b) => b.sharpe - a.sharpe)[0];
     if (mk) lista.push({ id: "Markowitz (máx. Sharpe)", pesos: norm(mk.pesos), origen: "07" });
