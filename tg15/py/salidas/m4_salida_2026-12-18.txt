@@ -1,19 +1,19 @@
-TG15 · Misión 4 · clustering de carteras · ejecutado 2026-12-18 02:45 UTC · datos al 2026-12-16
+TG15 · Misión 4 · clustering de carteras · ejecutado 2026-12-18 08:37 UTC · datos al 2026-12-17
                 cartera  corte  activos  grupos    ENC  mayor  dos_mayores    DR  corr  cofen  silueta
-            Conservador    0.3       12      10  7.431  0.195        0.390 2.206 0.151  0.912    0.160
-            Conservador    0.5       12       7  5.348  0.252        0.486 2.206 0.151  0.912    0.202
-            Conservador    0.7       12       2  1.458  0.805        1.000 2.206 0.151  0.912    0.189
-               Moderado    0.3       13      12  7.863  0.195        0.350 2.114 0.092  0.924    0.082
-               Moderado    0.5       13       8  4.639  0.333        0.529 2.114 0.092  0.924    0.165
-               Moderado    0.7       13       2  1.459  0.805        1.000 2.114 0.092  0.924    0.178
-               Agresivo    0.3        9       9  5.693  0.247        0.492 1.471 0.343  0.919      NaN
-               Agresivo    0.5        9       5  3.534  0.339        0.639 1.471 0.343  0.919    0.228
-               Agresivo    0.7        9       1  1.000  1.000        1.000 1.471 0.343  0.919      NaN
-Markowitz (máx. Sharpe)    0.3       16      15  8.297  0.234        0.375 2.202 0.078  0.915    0.082
-Markowitz (máx. Sharpe)    0.5       16       9  6.225  0.234        0.422 2.202 0.078  0.915    0.166
-Markowitz (máx. Sharpe)    0.7       16       2  1.558  0.766        1.000 2.202 0.078  0.915    0.169
-     Pesos iguales (26)    0.3       26      21 16.900  0.115        0.231 1.693 0.304  0.884    0.085
-     Pesos iguales (26)    0.5       26       9  5.365  0.308        0.500 1.693 0.304  0.884    0.167
-     Pesos iguales (26)    0.7       26       2  1.080  0.962        1.000 1.693 0.304  0.884    0.229
+            Conservador    0.3       13      12  8.248  0.216        0.371 2.175 0.161  0.874    0.083
+            Conservador    0.5       13       9  6.018  0.216        0.430 2.175 0.161  0.874    0.114
+            Conservador    0.7       13       2  1.512  0.784        1.000 2.175 0.161  0.874    0.173
+               Moderado    0.3       10       9  6.072  0.233        0.442 1.933 0.137  0.933    0.124
+               Moderado    0.5       10       7  4.757  0.304        0.537 1.933 0.137  0.933    0.134
+               Moderado    0.7       10       2  1.557  0.767        1.000 1.933 0.137  0.933    0.172
+               Agresivo    0.3        8       6  5.640  0.236        0.430 1.426 0.428  0.951    0.247
+               Agresivo    0.5        8       4  3.576  0.337        0.649 1.426 0.428  0.951    0.306
+               Agresivo    0.7        8       1  1.000  1.000        1.000 1.426 0.428  0.951      NaN
+Markowitz (máx. Sharpe)    0.3       11      10  6.286  0.250        0.452 1.973 0.122  0.937    0.098
+Markowitz (máx. Sharpe)    0.5       11       7  4.862  0.290        0.540 1.973 0.122  0.937    0.102
+Markowitz (máx. Sharpe)    0.7       11       2  1.600  0.750        1.000 1.973 0.122  0.937    0.220
+     Pesos iguales (26)    0.3       26      21 16.900  0.115        0.231 1.681 0.309  0.884    0.086
+     Pesos iguales (26)    0.5       26       9  5.365  0.308        0.500 1.681 0.309  0.884    0.167
+     Pesos iguales (26)    0.7       26       2  1.080  0.962        1.000 1.681 0.309  0.884    0.229
 Más concentrada (ENC, corte 0,5, carteras del sistema): Agresivo
-Más parecidas: {'a': 'Moderado', 'b': 'Markowitz (máx. Sharpe)', 'activos_comunes': 12, 'activos_a': 13, 'activos_b': 16, 'peso_comun': 0.8427}
+Más parecidas: {'a': 'Moderado', 'b': 'Markowitz (máx. Sharpe)', 'activos_comunes': 9, 'activos_a': 10, 'activos_b': 11, 'peso_comun': 0.8987}
