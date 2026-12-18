@@ -1,4 +1,4 @@
-TG15 Grupo C · Misión 3 · ejecutado 2026-12-18 02:45 UTC · datos del sistema al 2026-12-16 · señal de texto del 2026-12-18
+TG15 · Misión 3 · ejecutado 2026-12-18 02:45 UTC · datos del sistema al 2026-12-16 · señal de texto del 2026-12-18
 Parte A · 26 activos | SUBE con 3 señales: 26 | con 4: 26 | cambian: 0
   mediana de la señal de texto 0.5904 | el texto discrepa de la dirección final en 13 activos
   fuerza con 3 señales {'2': 24, '3': 2} | con 4 señales {'2': 12, '3': 13, '4': 1}

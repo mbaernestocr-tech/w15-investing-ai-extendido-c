@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[TG15 Grupo C] Misión 1 · Calidad de las noticias y contrato 11_noticias_calidad.json.
+"""[TG15] Misión 1 · Calidad de las noticias y contrato 11_noticias_calidad.json.
 
 Entrada: <prefijo>.noticias_crudas_26_activos.csv (salida de m1_recolectar_noticias.py, sin deduplicar)
          <prefijo>.noticias_meta.json (registro de fuentes y robots.txt)
@@ -90,7 +90,7 @@ contrato = {
     "version": "1.0",
     "fecha_generacion": ahora.strftime("%Y-%m-%d"),
     "generado_utc": meta.get("generado_utc"),
-    "descripcion": "Calidad de las noticias por activo (TG15 Grupo C, Misión 1). Foto del día; no es un tablero en vivo.",
+    "descripcion": "Calidad de las noticias por activo (TG15, Misión 1). Foto del día; no es un tablero en vivo.",
     "fuentes": {k: int(v) for k, v in regla_b["fuente"].value_counts().items()},
     "registro_fuentes": meta.get("registro", []),
     "robots_txt": meta.get("robots_txt", {}),
@@ -118,7 +118,7 @@ json.dump(contrato, open(f"{CARPETA}/11_noticias_calidad.json", "w", encoding="u
 regla_b["id"] = [hashlib.sha1(f"{t}|{n}".encode()).hexdigest()[:10] for t, n in zip(regla_b.ticker, regla_b.norm)]
 regla_b.drop(columns=["norm", "fecha", "edad_dias"]).to_csv(f"{CARPETA}/{PREFIJO}.noticias_dedup_coseno.csv", index=False, encoding="utf-8-sig")
 
-lineas = [f"TG15 Grupo C · Misión 1 · calidad de noticias · ejecutado {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
+lineas = [f"TG15 · Misión 1 · calidad de noticias · ejecutado {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
           f"Crudos: {len(crudo)} | título exacto: {len(regla_a)} | coseno > 0,9: {len(regla_b)} | eliminados solo por coseno: {len(ejemplos)}",
           "Documentos por fuente (regla coseno): " + json.dumps(contrato["fuentes"], ensure_ascii=False),
           "Fuentes con error, omitidas o con 0 documentos:"]

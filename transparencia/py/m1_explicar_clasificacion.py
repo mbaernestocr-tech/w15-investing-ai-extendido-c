@@ -3,7 +3,7 @@
 Uso: python m1_explicar_clasificacion.py BVN,FSM,SCCO,BHP,B,AAPL,JPM,XOM,KO,PFE,BAP
 Salida: m1_clasificacion.json (contrato investing-ai-transparencia/1.0)
 
-Cambios del Grupo C (marcados con [TG14 Grupo C]):
+Cambios de la versión extendida (marcados con [TG14]):
  (a) activos del portafolio del grupo (los 10 del TG13 más BAP, que el TG13 agregó con CSV de respaldo);
  (b) puerta de LIME endurecida (R² >= 0,7 y top-3 >= 90 %) además de la original, con el conteo de activos que pasan cada una;
  (c) SHAP agrupado del último día en la tabla impresa;
@@ -13,17 +13,17 @@ from comun_t14 import *
 from sklearn.inspection import permutation_importance
 from lime.lime_tabular import LimeTabularExplainer
 
-tickers = argumentos("BVN,FSM,SCCO,BHP,B,AAPL,JPM,XOM,KO,PFE,BAP")  # [TG14 Grupo C] (a)
+tickers = argumentos("BVN,FSM,SCCO,BHP,B,AAPL,JPM,XOM,KO,PFE,BAP")  # [TG14] (a)
 tablas = cargar(tickers)
 GRUPOS = {"VIX": ["vix", "d_vix"], "volatilidad": ["vol_5", "vol_22", "vol_66", "parkinson"], "retornos": ["ret_1", "ret_5", "ret_22"],
           "tendencia": ["dist_sma50", "rango_22"], "volumen": ["d_volumen"]}
 PUERTA_ORIGINAL = {"r2": 0.5, "top3": 0.8, "signo": 0.95}
-PUERTA_DURA = {"r2": 0.7, "top3": 0.9, "signo": 0.95}               # [TG14 Grupo C] (b)
+PUERTA_DURA = {"r2": 0.7, "top3": 0.9, "signo": 0.95}               # [TG14] (b)
 fichas, explicaciones, filas = [], [], []
 
 
 def permutacion_grupos(modelo, X, y, reps=20):
-    """[TG14 Grupo C] Caída del AUC al barajar juntas las variables de cada grupo (misma permutación de filas)."""
+    """[TG14] Caída del AUC al barajar juntas las variables de cada grupo (misma permutación de filas)."""
     rng = np.random.default_rng(SEMILLA)
     auc0 = roc_auc_score(y, modelo.predict_proba(X)[:, 1])
     out = {}
@@ -56,7 +56,7 @@ for t in tickers:
     err = np.abs(base + phi_pru.sum(axis=1).values - m.predict(pru[VARS], output_margin=True)).max()
     perm = permutation_importance(m, pru[VARS], pru["alta_vol"], n_repeats=20, random_state=SEMILLA, scoring="roc_auc")
     imp = pd.Series(perm.importances_mean, index=VARS).sort_values(ascending=False)
-    imp_g = permutacion_grupos(m, pru[VARS], pru["alta_vol"])          # [TG14 Grupo C]
+    imp_g = permutacion_grupos(m, pru[VARS], pru["alta_vol"])          # [TG14]
     hoy = X.dropna().iloc[[-1]]
     phi_hoy, base = shap_arboles(m, hoy)
     salida = float(m.predict(hoy, output_margin=True)[0])
@@ -71,8 +71,8 @@ for t in tickers:
     signo = np.sign(W).apply(lambda c: (c == c.mode().iloc[0]).mean())
     r2m = float(np.mean(r2))
     razones = razones_lime(top3, signo, r2m, PUERTA_ORIGINAL)
-    razones_dura = razones_lime(top3, signo, r2m, PUERTA_DURA)          # [TG14 Grupo C] (b)
-    # [TG14 Grupo C] (c) SHAP agrupado del último día y su comprobación antes de exportar (T4)
+    razones_dura = razones_lime(top3, signo, r2m, PUERTA_DURA)          # [TG14] (b)
+    # [TG14] (c) SHAP agrupado del último día y su comprobación antes de exportar (T4)
     grupos_hoy = {g_: float(phi_hoy.iloc[0][c].sum()) for g_, c in GRUPOS.items()}
     assert sorted(sum(GRUPOS.values(), [])) == sorted(VARS), "los grupos no cubren exactamente las 12 variables"
     err_grupos = abs(sum(grupos_hoy.values()) - (salida - base))
@@ -94,7 +94,7 @@ for t in tickers:
                                    "puerta": "R² >= 0,7, top-3 en >= 90 % de 30 semillas y signo estable en >= 95 %",
                                    "razones_puerta_original": razones},
                           "nota": f"Aditividad TreeSHAP: error máximo en la prueba {err:.1e}. SHAP agrupado comprobado (error {err_grupos:.1e})."})
-    # [TG14 Grupo C] segundo modelo: logística con SHAP lineal exacto
+    # [TG14] segundo modelo: logística con SHAP lineal exacto
     lg = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000, C=1.0)).fit(ent[VARS], ent["alta_vol"])
     pl = lg.predict_proba(pru[VARS])[:, 1]
     auc_l = roc_auc_score(pru["alta_vol"], pl); lo_l, hi_l = ic_auc(pru["alta_vol"], pl)
@@ -126,5 +126,5 @@ print(tabla.round(3).to_string(index=False))
 n_orig = sum(1 for f in filas if f[12] != "—"); n_dura = sum(1 for f in filas if f[13] != "—")
 print(f"Puerta original (R² >= 0,5, top-3 >= 80 %): pasan {n_orig} de {len(filas)} | Puerta endurecida (R² >= 0,7, top-3 >= 90 %): pasan {n_dura} de {len(filas)}")
 print("Con señal (IC del AUC sobre 0,50), XGBoost:", sum(1 for f in filas if f[3] > 0.5), "de", len(filas))
-guardar("m1_clasificacion.json", {"contrato": CONTRATO, "origen": "TG14 Grupo C · Misión 1", "corte": str(hoy.index[0].date()), "aviso": AVISO,
+guardar("m1_clasificacion.json", {"contrato": CONTRATO, "origen": "TG14 · Misión 1", "corte": str(hoy.index[0].date()), "aviso": AVISO,
                                   "fichas": fichas, "explicaciones": explicaciones})

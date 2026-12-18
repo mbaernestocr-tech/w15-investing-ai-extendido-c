@@ -1,5 +1,5 @@
 /* Ernesto Investing AI — núcleo compartido (js/common.js)
-   Base S13 del profesor (CC BY 4.0, Ernesto D. Cancho-Rodríguez), ampliada por el Equipo A (IHC 2026-II, FISI-UNMSM).
+   Base S13 del profesor (CC BY 4.0, Ernesto D. Cancho-Rodríguez), ampliada en esta versión (IHC 2026-II, FISI-UNMSM).
    ÚNICO núcleo del sitio: shell, navegación, tema, modo de datos, idioma, estado, capa de datos, formatos y componentes.
    Es un script clásico (sin módulos ES) en «formato dual»: en el navegador publica globales y en Node (pruebas
    unitarias) exporta con module.exports. La API está documentada en docs/plan/PLAN_IMPLEMENTACION.md §4. */
@@ -47,16 +47,16 @@
     ["recomendaciones", [["recomendaciones.html", "nav.recomendaciones", "recomendaciones", "recomendacion", 1]]],
     ["cartera", [["optimizador.html", "nav.optimizador", "optimizador", "optimizador", 1], ["portafolios.html", "nav.portafolios", "portafolios", "portafolios", 1],
       ["backtesting.html", "nav.backtesting", "backtesting", "backtesting", 1],
-      // [TG15 Grupo C] Misión 4: clustering de carteras con el botón «Enviar»
+      // [TG15] Misión 4: clustering de carteras con el botón «Enviar»
       ["clustering_carteras.html", "nav.clustering_carteras", "clustering_carteras", "portafolios", 1]]],
-    // [TG15 Grupo C] Misiones 1 y 2: minería de textos (noticias, calidad y señal de texto)
+    // [TG15] Misiones 1 y 2: minería de textos (noticias, calidad y señal de texto)
     ["texto", [["noticias.html", "nav.noticias", "noticias", "buscar", 1], ["senal_texto.html", "nav.senal_texto", "senal_texto", "recomendacion", 1]]],
-    // [TG15 Grupo C] Misión 3B: modelos de los Temas 9 a 11 desplegados (12 y 13 ya están en Modelos) y Tema 14 (TG14)
+    // [TG15] Misión 3B: modelos de los Temas 9 a 11 desplegados (12 y 13 ya están en Modelos) y Tema 14 (TG14)
     ["curso", [["modelos_curso.html", "nav.modelos_curso", "modelos_curso", "info", 1],
       ["clustering_activos.html", "nav.clustering_activos", "clustering_activos", "comparar", 1],
       ["series_tiempo.html", "nav.series_tiempo", "series_tiempo", "regresion", 1],
       ["grafo_correlacion.html", "nav.grafo_correlacion", "grafo_correlacion", "mercado", 1],
-      // [TG14 Grupo C] capa de transparencia (O) y función M del catálogo
+      // [TG14] capa de transparencia (O) y función M del catálogo
       ["explicabilidad.html", "nav.explicabilidad", "explicabilidad", "info", 1], ["historial.html", "nav.historial", "historial", "historial", 1]]],
     ["operacion", [["trading.html", "nav.trading", "trading", "trading"], ["leaderboard.html", "nav.leaderboard", "leaderboard", "trofeo"]]],
     ["cuenta", [["perfil.html", "nav.perfil", "perfil", "usuario"], ["configuracion.html", "shell.configuracion", "configuracion", "ajustes"],
@@ -789,7 +789,7 @@
   /** Compatibilidad con la base: fmt.n, fmt.pct, fmt.usd y fmt.cls. */
   const fmt = { n: EIA.fmt.num, pct: EIA.fmt.pct, usd: EIA.fmt.usd, cls: x => (x > 0 ? "up" : (x < 0 ? "dn" : "mut")) };
 
-  /** [TG14 Grupo C · K-03] Arma un CSV. Función pura.
+  /** [TG14 · K-03] Arma un CSV. Función pura.
       columnas = [{titulo, valor(fila)}]. Los números van con punto decimal y sin separador de miles (Excel y pandas los leen
       igual en cualquier idioma); los textos con coma, comillas o saltos de línea van entre comillas. Separador: coma. */
   EIA.aCSV = function (columnas, filas) {
@@ -803,7 +803,7 @@
     filas.forEach(f => lineas.push(columnas.map(c => celda(c.valor(f))).join(",")));
     return lineas.join("\r\n") + "\r\n";
   };
-  /** [TG14 Grupo C] Descarga un texto como archivo (con BOM UTF-8 para que Excel respete las tildes). */
+  /** [TG14] Descarga un texto como archivo (con BOM UTF-8 para que Excel respete las tildes). */
   EIA.ui.descargar = function (nombre, texto, tipo) {
     if (!hayDOM) return;
     const blob = new Blob(["﻿" + texto], { type: (tipo || "text/csv") + ";charset=utf-8" });

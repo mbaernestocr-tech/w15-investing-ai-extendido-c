@@ -85,7 +85,7 @@
     return salida;
   }
 
-  /* [TG14 Grupo C] Función K del catálogo: exportación CSV. Puras; reciben las series ya armadas (las que se ven). */
+  /* [TG14] Función K del catálogo: exportación CSV. Puras; reciben las series ya armadas (las que se ven). */
   const METRICAS_CSV = ["retorno_total_pct", "cagr_pct", "volatilidad_anual_pct", "sharpe", "max_drawdown_pct", "calmar", "meses_positivos_pct"];
   /** Columnas del CSV de métricas: serie, tipo y las 7 métricas de la tabla. nombre(clave) y t(clave) los da la página. */
   function columnasMetricasCSV(nombre, t) {
@@ -226,7 +226,7 @@
       filas: S, claveFila: s => s.clave, orden: { clave: "retorno_total_pct", dir: "desc" },
       claseFila: s => (s.tipo === "cartera" ? "fila-cartera" : "")
     });
-    // [TG14 Grupo C] K-04: exporta lo que se está viendo (D ya trae el recálculo del navegador si lo hubo)
+    // [TG14] K-04: exporta lo que se está viendo (D ya trae el recálculo del navegador si lo hubo)
     const sufijo = (recalc ? "recalculado_" : "") + EIA.modo();
     $("#exportar-metricas").onclick = () => EIA.ui.descargar("backtesting_metricas_" + sufijo + ".csv", EIA.aCSV(columnasMetricasCSV(nombre, t), S));
     $("#exportar-curvas").onclick = () => { const c = tablaCurvasCSV(D.c09.fechas, S, nombre, t, "curva"); EIA.ui.descargar("backtesting_curvas_" + sufijo + ".csv", EIA.aCSV(c.columnas, c.filas)); };

@@ -2,7 +2,7 @@
 """Misión 2 (TG14): explicar la REGRESIÓN de volatilidad futura (y mostrar el caso sin señal: retorno a 22 sesiones).
 Uso: python m2_explicar_regresion.py BVN,AAPL,KO     Salida: m2_regresion.json
 
-Cambios del Grupo C (marcados con [TG14 Grupo C]):
+Cambios de la versión extendida (marcados con [TG14]):
  (a) activos del grupo: BVN (minería) y AAPL (tecnología), más KO (consumo básico) como activo de otro sector;
  (b) además del objetivo original (volatilidad de las próximas 22 sesiones) se entrena el de 5 sesiones, con su
      persistencia propia (vol_5) como referencia, y se comparan;
@@ -11,7 +11,7 @@ Cambios del Grupo C (marcados con [TG14 Grupo C]):
    22 sesiones con su veredicto, para que la interfaz oculte sus razones."""
 from comun_t14 import *
 
-tickers = argumentos("BVN,AAPL,KO")  # [TG14 Grupo C] (a)
+tickers = argumentos("BVN,AAPL,KO")  # [TG14] (a)
 tablas = cargar(tickers)
 LIN = ["vol_5", "vol_22", "vol_66"]
 params = dict(n_estimators=300, max_depth=3, learning_rate=0.03, subsample=0.8, min_child_weight=20, random_state=SEMILLA, n_jobs=1)
@@ -29,7 +29,7 @@ for t in tickers:
     datos, ent0, pru0, _ = particion(X, cierre, r)
     VARS = list(X.columns)
     hoy = X.dropna().iloc[[-1]]
-    for H in (22, 5):                                                    # [TG14 Grupo C] (b)
+    for H in (22, 5):                                                    # [TG14] (b)
         objetivo = r.shift(-H).rolling(H).std().rename("obj")
         ent, pru = ent0.join(objetivo).dropna(subset=["obj"]), pru0.join(objetivo).dropna(subset=["obj"])
         pers_col = "vol_22" if H == 22 else "vol_5"
@@ -46,8 +46,8 @@ for t in tickers:
         phi_hoy, base = shap_arboles(m, hoy)
         pred = float(m.predict(hoy)[0])
         res = y - p
-        banda = (pred + np.percentile(res, 10), pred + np.percentile(res, 90))  # [TG14 Grupo C] banda p10–p90
-        # [TG14 Grupo C] (c) SHAP lineal exacto del modelo lineal
+        banda = (pred + np.percentile(res, 10), pred + np.percentile(res, 90))  # [TG14] banda p10–p90
+        # [TG14] (c) SHAP lineal exacto del modelo lineal
         phi_lp, _ = shap_lineal(lin, ent[LIN], pru[LIN])
         phi_lh, base_l = shap_lineal(lin, ent[LIN], hoy[LIN])
         pred_l = float(lin.predict(hoy[LIN])[0])
@@ -105,5 +105,5 @@ tabla = pd.DataFrame(filas, columns=["activo", "H", "MAE persist.", "MAE lineal"
 print(tabla.round(3).to_string(index=False))
 print("\nComparación del top-3 global (|SHAP| medio en la prueba): XGBoost frente al lineal con SHAP lineal")
 print(pd.DataFrame(comparacion, columns=["activo", "H", "top-3 XGBoost", "top-3 lineal", "coinciden"]).to_string(index=False))
-guardar("m2_regresion.json", {"contrato": CONTRATO, "origen": "TG14 Grupo C · Misión 2", "corte": str(hoy.index[0].date()), "aviso": AVISO,
+guardar("m2_regresion.json", {"contrato": CONTRATO, "origen": "TG14 · Misión 2", "corte": str(hoy.index[0].date()), "aviso": AVISO,
                               "fichas": fichas, "explicaciones": explicaciones})

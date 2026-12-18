@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[TG15 Grupo C] Misión 2 · Señal de texto por activo y contrato 12_senal_texto.json (basado en la Guía 4).
+"""[TG15] Misión 2 · Señal de texto por activo y contrato 12_senal_texto.json (basado en la Guía 4).
 
 Clasificador supervisado (regresión logística) entrenado con la etiqueta del autor de StockTwits, división cronológica 70/30,
 AUC con IC 95 % por bootstrap (1 000 remuestreos) y calibración. Modificaciones obligatorias:
@@ -125,7 +125,7 @@ dias_hist = int(h["fecha"].nunique())
 contrato = {
     "version": "1.0",
     "fecha": fecha_hoy,
-    "descripcion": "Señal de texto: P(alcista) por activo a partir de noticias, foros y mensajes (TG15 Grupo C).",
+    "descripcion": "Señal de texto: P(alcista) por activo a partir de noticias, foros y mensajes (TG15).",
     "modelo": {
         "tipo": "regresion logistica", "caracteristicas": NOMBRES[mejor], "entrenamiento_mensajes": int(len(ev)),
         "division": "cronologica 70/30", "n_entrenamiento": int(len(tr)), "n_prueba": int(len(te)),
@@ -169,7 +169,7 @@ if os.path.exists(f"{CARPETA}/m2_sentimiento_noticias_por_activo.csv"):
 json.dump(contrato, open(f"{CARPETA}/12_senal_texto.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 filas = lambda d: "\n".join(f"  {k}: AUC {v['AUC']} IC95 {v['IC95']} | exact. bal. {v['exactitud_balanceada']} | Brier {v['Brier']}" for k, v in d.items())
 txt = "\n".join([
-    f"TG15 Grupo C · Misión 2 · señal de texto · ejecutado {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
+    f"TG15 · Misión 2 · señal de texto · ejecutado {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
     f"Etiquetados {len(ev)} | entrenamiento {len(tr)} ({tr.fecha.min():%d-%b} a {tr.fecha.max():%d-%b}) | prueba {len(te)} ({te.fecha.min():%d-%b} a {te.fecha.max():%d-%b})",
     f"Tasa base alcista: entrenamiento {tr.y.mean():.3f} | prueba {te.y.mean():.3f} | solo-activo AUC {auc_solo_activo}",
     "Con palabras del activo:", filas(base), "Sin palabras del activo:", filas(sin_activo),

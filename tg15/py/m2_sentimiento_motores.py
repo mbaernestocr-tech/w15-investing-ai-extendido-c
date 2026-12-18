@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[TG15 Grupo C] Misión 2 · Cinco motores de sentimiento contra la etiqueta del autor (StockTwits Bullish/Bearish).
+"""[TG15] Misión 2 · Cinco motores de sentimiento contra la etiqueta del autor (StockTwits Bullish/Bearish).
 
 Motores 1 a 4 (Guía 3): VADER, Loughran-McDonald, FinBERT (ProsusAI/finbert) y un LLM libre (Qwen2.5-0.5B-Instruct).
 (a) Motor 5 agregado por el grupo: DistilRoBERTa ajustado a noticias financieras
@@ -99,7 +99,7 @@ json.dump({"tasa_base": round(tasa_base, 3), "n_etiquetados": int(len(ev)), "n_a
            "mensajes_contradiccion": contradicen, "motores": filas, "dispositivo": "GPU" if DISP == 0 else "CPU",
            "modelos": {"finbert": "ProsusAI/finbert", "llm": MODELO_LLM, "distilroberta": MODELO_5}},
           open(f"{CARPETA}/m2_motores_resumen.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-txt = "\n".join([f"TG15 Grupo C · Misión 2 · motores de sentimiento · ejecutado {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
+txt = "\n".join([f"TG15 · Misión 2 · motores de sentimiento · ejecutado {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC",
                  f"Etiquetados: {len(ev)} | tasa base: {tasa_base:.3f} | dispositivo: {'GPU' if DISP == 0 else 'CPU'}",
                  tabla.to_string(index=False),
                  f"Mensajes en que al menos un motor dice positivo y otro negativo: {contradicen} de {len(ev)}",

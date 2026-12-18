@@ -1,4 +1,4 @@
-// [TG14 Grupo C] Capa de transparencia (O), Historial de predicciones (M) y exportación CSV de Backtesting (K).
+// [TG14] Capa de transparencia (O), Historial de predicciones (M) y exportación CSV de Backtesting (K).
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";

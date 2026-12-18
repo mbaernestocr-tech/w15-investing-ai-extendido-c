@@ -1,4 +1,4 @@
-/* Módulo Explicabilidad (explicabilidad.html) — TG14 Grupo C, capa O del catálogo (obligatoria).
+/* Módulo Explicabilidad (explicabilidad.html) — TG14, capa O del catálogo (obligatoria).
    Pinta el contrato investing-ai-transparencia/1.0 que generan las misiones M1 a M4 (transparencia/py) y que el flujo
    publicar-transparencia.yml valida antes de publicar. Regla que recorre la página: ninguna explicación sin su ficha
    (desempeño frente a una referencia ingenua). No calcula nada: solo lee el JSON (criterio O-01). */

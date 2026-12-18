@@ -1,11 +1,11 @@
-# TG15 · Grupo C · Minería de textos, clustering de carteras y modelos del curso
+# TG15 · Minería de textos, clustering de carteras y modelos del curso
 
 Proyecto final de Minería de Datos (FISI-UNMSM, 2026-II, Tema 15). Continúa este mismo sistema Investing AI (TG13 y TG14),
 actualizado a la línea base v2 del docente. No es asesoría de inversión.
 
 | Carpeta | Contenido |
 |---|---|
-| `py/` | Scripts de Python de las cuatro misiones (los cambios del grupo están marcados con `[TG15 Grupo C]`) y `salidas/` con un `.txt` fechado por ejecución |
+| `py/` | Scripts de Python de las cuatro misiones (los cambios del grupo están marcados con `[TG15]`) y `salidas/` con un `.txt` fechado por ejecución |
 | `data/` | Contratos que lee el sitio: `11_noticias_calidad.json`, `12_senal_texto.json`, `13_clustering_carteras.json`, `14_recomendacion_cuatro_senales.json`, `15_modelos_curso.json` y el historial diario de la señal |
 | `requirements.txt` | Versiones fijas para el flujo diario |
 
@@ -25,7 +25,7 @@ actualizado a la línea base v2 del docente. No es asesoría de inversión.
 ## Cómo ejecutarlo
 
 Las Misiones 1 y 2 necesitan internet (noticias) y, para los motores, Hugging Face: se corren en Colab con
-`TG15_GrupoC_M1_M2_Colab.ipynb` (GPU T4). Las Misiones 3 y 4 corren en cualquier equipo, desde la raíz del repositorio:
+`TG15_M1_M2_Colab.ipynb` (GPU T4). Las Misiones 3 y 4 corren en cualquier equipo, desde la raíz del repositorio:
 
 ```bash
 pip install -r tg15/requirements.txt

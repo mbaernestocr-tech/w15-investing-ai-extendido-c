@@ -36,14 +36,14 @@ def validar(d):
     fichas = {f.get("id"): f for f in d.get("fichas", [])}
     for e in d.get("explicaciones", []):
         exigir(e.get("id") in ids, f"explicación {e.get('id')} sin ficha: ninguna explicación sin desempeño")
-        # [TG14 Grupo C] el SHAP agrupado debe sumar lo mismo que las contribuciones individuales del último día
+        # [TG14] el SHAP agrupado debe sumar lo mismo que las contribuciones individuales del último día
         if e.get("grupos") and e.get("locales"):
             loc = e["locales"][-1]
             exigir(abs(sum(g["valor"] for g in e["grupos"]) - (loc["salida"] - loc["base"])) < 2e-3, f"{e['id']}: el SHAP agrupado no suma salida − base")
-        # [TG14 Grupo C] LIME solo muestra razones si pasa su puerta
+        # [TG14] LIME solo muestra razones si pasa su puerta
         if e.get("lime"):
             exigir(e["lime"].get("se_muestra") or not e["lime"].get("razones"), f"{e['id']}: LIME muestra razones sin pasar la puerta")
-        # [TG14 Grupo C] un regresor peor que su referencia no puede mostrar razones
+        # [TG14] un regresor peor que su referencia no puede mostrar razones
         f = fichas.get(e.get("id"), {})
         if f.get("familia") == "regresion" and "peor que predecir la media" in f.get("veredicto", ""):
             exigir(e.get("se_muestra") is False, f"{e['id']}: modelo sin señal frente a la media con razones visibles")
@@ -60,17 +60,17 @@ def validar(d):
         exigir(abs(sum(x["contrib_retorno_pp"] for x in a) - o["retorno_pct"]) < 0.02, f"{o['id']}: los aportes al retorno no suman el retorno")
         if all("shapley_sharpe" in x for x in a):
             exigir(abs(sum(x["shapley_sharpe"] for x in a) - o.get("valor_juego", o["sharpe"])) < 0.01, f"{o['id']}: Shapley no cumple eficiencia")
-        jv = o.get("juego_menor_volatilidad")                       # [TG14 Grupo C] segundo juego
+        jv = o.get("juego_menor_volatilidad")                       # [TG14] segundo juego
         if jv and all("shapley_menor_vol_pp" in x for x in a):
             exigir(abs(sum(x["shapley_menor_vol_pp"] for x in a) - jv["valor_juego_pp"]) < 0.01, f"{o['id']}: Shapley (menor volatilidad) no cumple eficiencia")
     m = d.get("monitoreo")
     if m:
         exigir(m.get("estado") in ("VERDE", "ÁMBAR", "ROJO"), "estado de monitoreo inválido")
         exigir(bool(m.get("regla")), "el semáforo no declara su regla")
-        for x in m.get("activos", []):                              # [TG14 Grupo C] varios activos monitoreados
+        for x in m.get("activos", []):                              # [TG14] varios activos monitoreados
             exigir(x.get("estado") in ("VERDE", "ÁMBAR", "ROJO"), f"monitoreo {x.get('activo')}: estado inválido")
     a = d.get("auditoria")
-    if a and "reproduccion" in a:                                   # [TG14 Grupo C]
+    if a and "reproduccion" in a:                                   # [TG14]
         exigir(a["reproduccion"].get("ok") is True, "la auditoría no reproduce las predicciones registradas")
         if "alteracion" in a:
             exigir(a["alteracion"].get("detectada") is True, "la prueba de alteración no fue detectada")

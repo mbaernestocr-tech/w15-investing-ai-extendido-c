@@ -2,7 +2,7 @@
 """Misión 3 (TG14): explicar la OPTIMIZACIÓN del portafolio (Euler, Shapley exacto, fragilidad) con su prueba fuera de muestra.
 Uso: python m3_explicar_optimizacion.py BVN,FSM,SCCO,BHP,B,AAPL,JPM,XOM,KO,PFE,BAP     (de 4 a 12 activos)  Salida: m3_optimizacion.json
 
-Cambios del Grupo C (marcados con [TG14 Grupo C]):
+Cambios de la versión extendida (marcados con [TG14]):
  (a) portafolio del grupo: los 10 activos del TG13 más BAP (Credicorp), el activo que el grupo agregó en el TG13;
  (b) se repite con topes de 20 %, 30 % y 40 % y se comparan Euler y Shapley;
  (c) segundo juego v(S) de «menor volatilidad» y comparación de rankings con el del Sharpe;
@@ -13,7 +13,7 @@ from sklearn.covariance import LedoitWolf
 from scipy.optimize import minimize
 from scipy.stats import spearmanr
 
-port = argumentos("BVN,FSM,SCCO,BHP,B,AAPL,JPM,XOM,KO,PFE,BAP")   # [TG14 Grupo C] (a)
+port = argumentos("BVN,FSM,SCCO,BHP,B,AAPL,JPM,XOM,KO,PFE,BAP")   # [TG14] (a)
 if not 4 <= len(port) <= 12:
     raise SystemExit("Use de 4 a 12 activos (Shapley exacto crece como 2^n).")
 cierres = cargar(port + ["SPY"])[0]
@@ -21,7 +21,7 @@ RET = cierres[port].pct_change().dropna()
 R_SPY = cierres["SPY"].pct_change().reindex(RET.index)
 X, c_spy, r_spy = variables_activo(*cargar(["SPY"]), "SPY")
 corte = particion(X, c_spy, r_spy)[2].index.min()          # inicio de la prueba del Tema 13
-TOPES = (0.20, 0.30, 0.40)                                  # [TG14 Grupo C] (b)
+TOPES = (0.20, 0.30, 0.40)                                  # [TG14] (b)
 
 
 def estimar(v):
@@ -29,7 +29,7 @@ def estimar(v):
 
 
 def min_var(cov, tope):
-    """[TG14 Grupo C] Cartera de mínima varianza con tope por activo."""
+    """[TG14] Cartera de mínima varianza con tope por activo."""
     k = len(cov); tope = max(tope, 1 / k)
     sol = minimize(lambda w: w @ cov @ w, np.full(k, 1 / k), method="SLSQP", bounds=[(0, tope)] * k,
                    constraints=[{"type": "eq", "fun": lambda w: w.sum() - 1}], options={"maxiter": 300, "ftol": 1e-12})
@@ -38,7 +38,7 @@ def min_var(cov, tope):
 
 
 def shapley_menor_vol(cov, tope):
-    """[TG14 Grupo C] Juego (c): v(S) = σ_ref − σ_minvar(S), con σ_ref = volatilidad del activo más volátil del portafolio
+    """[TG14] Juego (c): v(S) = σ_ref − σ_minvar(S), con σ_ref = volatilidad del activo más volátil del portafolio
     y v(∅) = 0. Un activo vale más cuanto más baja la volatilidad mínima alcanzable al sumarse a la coalición."""
     n = len(cov); s_ref = float(np.sqrt(np.diag(cov)).max())
     v = {(): 0.0}
@@ -76,7 +76,7 @@ for tope in TOPES:
     vol = float(np.sqrt(w @ cov @ w)); ret = float(w @ mu)
     rc = w * (cov @ w) / vol
     phi, v_total = shapley_sharpe(mu, cov, tope)
-    if abs(phi.sum() - v_total) > 1e-6:                    # [TG14 Grupo C] T4: alt de la secuencia
+    if abs(phi.sum() - v_total) > 1e-6:                    # [TG14] T4: alt de la secuencia
         raise SystemExit(f"Tope {tope}: Σ Shapley {phi.sum():.6f} ≠ v(todos) {v_total:.6f}; no se exporta.")
     phi_v, v_total_v, s_ref = shapley_menor_vol(cov, tope)
     if abs(phi_v.sum() - v_total_v) > 1e-6:
@@ -100,12 +100,12 @@ for tope in TOPES:
                 "contrib_retorno_pp": round(float(w[i] * mu[i] * 100), 5), "shapley_sharpe": round(float(phi[i]), 6),
                 "shapley_menor_vol_pp": round(float(phi_v[i] * 100), 5), "mu_anual_pct": round(float(mu[i] * 100), 3),
                 "p5_peso_pct": round(float(tabla["p5 %"].iloc[i]), 2), "p95_peso_pct": round(float(tabla["p95 %"].iloc[i]), 2)} for i, a in enumerate(port)]
-    fichas.append(ficha(id_, f"Portafolio del Grupo C ({len(port)} activos) · máximo Sharpe, tope {tope:.0%}", "optimizacion", "Sharpe fuera de muestra",
+    fichas.append(ficha(id_, f"Portafolio del sistema ({len(port)} activos) · máximo Sharpe, tope {tope:.0%}", "optimizacion", "Sharpe fuera de muestra",
                         oos[0]["Sharpe fuera"], "1/N", oos[1]["Sharpe fuera"],
                         "con señal: supera a 1/N fuera de muestra" if mejor else "sin señal demostrada: no supera a 1/N fuera de muestra",
                         version=huella(id_ + str(w.round(6).tolist()))[:12]))
     fichas[-1]["metodo_explicacion"] = "Euler exacto del riesgo y del retorno; Shapley exacto (2^n coaliciones)"
-    salida_opt.append({"id": id_, "nombre": f"Portafolio del Grupo C · máximo Sharpe (tope {tope:.0%})", "tope_pct": int(tope * 100), "ventana": "756 sesiones",
+    salida_opt.append({"id": id_, "nombre": f"Portafolio del sistema · máximo Sharpe (tope {tope:.0%})", "tope_pct": int(tope * 100), "ventana": "756 sesiones",
                        "sharpe": round(ret / vol, 4), "valor_juego": round(v_total, 4), "retorno_pct": round(ret * 100, 4), "volatilidad_pct": round(vol * 100, 4),
                        "activos": activos, "definicion_shapley": "v(S) = Sharpe máximo al optimizar solo los activos de S (mismo tope).",
                        "juego_menor_volatilidad": {"definicion": "v(S) = σ_ref − σ mínima alcanzable con los activos de S; σ_ref = volatilidad del activo más volátil.",
@@ -113,14 +113,14 @@ for tope in TOPES:
                        "origen_mu": "media histórica de 756 sesiones (no pronósticos); error estándar ≈ σ/√3 por activo",
                        "fuera_de_muestra": oos})
 
-# [TG14 Grupo C] Comparación de Euler y Shapley entre topes
+# [TG14] Comparación de Euler y Shapley entre topes
 print("\n=== Comparación entre topes (peso %, riesgo pp, Shapley Sharpe) ===")
 comp = pd.concat({f"{int(t*100)} %": resultados[t][["peso %", "riesgo pp", "Shapley Sharpe"]] for t in TOPES}, axis=1)
 print(comp.round(3).to_string())
 print("\n=== Rankings de Shapley: Sharpe frente a menor volatilidad (1 = mayor aporte) ===")
 print(pd.concat({f"Sharpe {int(t*100)}": rankings[t][0] for t in TOPES} | {f"MenorVol {int(t*100)}": rankings[t][1] for t in TOPES}, axis=1).to_string())
 
-# [TG14 Grupo C] M3.4: μ alternativos, todos con tope 30 % y estimados antes de la prueba
+# [TG14] M3.4: μ alternativos, todos con tope 30 % y estimados antes de la prueba
 beta = np.array([np.cov(RET.loc[:corte].iloc[-756:][a], R_SPY.loc[:corte].iloc[-756:])[0, 1] / R_SPY.loc[:corte].iloc[-756:].var() for a in port])
 prima = float(R_SPY.loc[:corte].iloc[-756:].mean() * 252)
 mu_capm = beta * prima
@@ -132,5 +132,5 @@ print("\n=== Prueba fuera de muestra de μ alternativos (tope 30 %, prueba desde
 print(pd.DataFrame(mu_alt).to_string(index=False))
 principal = salida_opt[1]
 principal["mu_alternativos_fuera_de_muestra"] = mu_alt
-guardar("m3_optimizacion.json", {"contrato": CONTRATO, "origen": "TG14 Grupo C · Misión 3", "corte": str(RET.index[-1].date()), "aviso": AVISO,
+guardar("m3_optimizacion.json", {"contrato": CONTRATO, "origen": "TG14 · Misión 3", "corte": str(RET.index[-1].date()), "aviso": AVISO,
                                  "fichas": [fichas[1], fichas[0], fichas[2]], "optimizacion": [principal, salida_opt[0], salida_opt[2]]})

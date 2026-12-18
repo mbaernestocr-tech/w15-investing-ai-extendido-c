@@ -1,4 +1,4 @@
-/* Señal de texto (senal_texto.html) — [TG15 Grupo C] Misiones 2 y 3A.
+/* Señal de texto (senal_texto.html) — [TG15] Misiones 2 y 3A.
    Muestra la ficha del clasificador de texto (AUC con IC 95 %, tasa base, calibración, días de historial para la
    validación prospectiva), los cinco motores de sentimiento, la señal por activo con su referencia ingenua (mediana del
    universo) y la sensibilidad a K. Parte A de la Misión 3: aplica en el navegador la regla de cuatro señales sobre los

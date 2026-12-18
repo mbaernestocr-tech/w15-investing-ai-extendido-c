@@ -1,7 +1,7 @@
 {
  "version": "1.0",
  "fecha": "2026-12-18",
- "descripcion": "Señal de texto: P(alcista) por activo a partir de noticias, foros y mensajes (TG15 Grupo C).",
+ "descripcion": "Señal de texto: P(alcista) por activo a partir de noticias, foros y mensajes (TG15).",
  "modelo": {
   "tipo": "regresion logistica",
   "caracteristicas": "TF-IDF + léxicos",

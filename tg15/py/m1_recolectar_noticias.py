@@ -4,7 +4,7 @@ Fuentes: Yahoo Finance RSS, Google News RSS, Bing News RSS, StockTwits (cashtag,
 Hacker News (Algolia), GDELT DOC 2.0 (subconjunto, 1 consulta cada 6 s), MarketWatch, CNBC y Seeking Alpha. (SEC EDGAR se omitió: exige un User-Agent con correo de contacto verificable.)
 Salida: CSV de documentos asignados a un activo + JSON de metadatos. Uso: python m1_recolectar_noticias.py <carpeta_salida>
 
-[TG15 Grupo C] Cambios respecto del script del docente:
+[TG15] Cambios respecto del script del docente:
   (a) Fuente nueva: SEC EDGAR (API oficial data.sec.gov, presentaciones recientes por empresa). Es información pública del gobierno de EE. UU.
       (dominio público). Su política de acceso justo pide un User-Agent con correo de contacto y como máximo 10 consultas por
       segundo; aquí se hace 1 consulta cada 0,5 s. El correo se lee de la variable de entorno SEC_CONTACTO y no se guarda en
@@ -134,7 +134,7 @@ for fuente, url in [("MarketWatch RSS", "https://feeds.marketwatch.com/marketwat
         log.append((fuente, "(general)", f"ERROR {str(ex)[:60]}"))
     time.sleep(0.5)
 
-# [TG15 Grupo C] (a) Fuente nueva: SEC EDGAR (8-K, 6-K, 10-Q, etc.). Solo empresas: los ETF no presentan estos formularios.
+# [TG15] (a) Fuente nueva: SEC EDGAR (8-K, 6-K, 10-Q, etc.). Solo empresas: los ETF no presentan estos formularios.
 import os
 CONTACTO = os.environ.get("SEC_CONTACTO", "").strip()
 EDGAR_TICKERS = ["AAPL", "MSFT", "GOOGL", "AMZN", "NVDA", "META", "TSLA", "BVN", "FSM", "SCCO", "BHP", "B"]
@@ -168,7 +168,7 @@ else:
             log.append(("SEC EDGAR", tk, f"ERROR {str(ex)[:60]}"))
         time.sleep(0.5)
 
-# [TG15 Grupo C] (c) robots.txt de los dominios usados
+# [TG15] (c) robots.txt de los dominios usados
 ROBOTS = {}
 for dom in ["https://feeds.finance.yahoo.com", "https://news.google.com", "https://www.bing.com", "https://api.stocktwits.com",
             "https://hn.algolia.com", "https://api.gdeltproject.org", "https://feeds.marketwatch.com", "https://search.cnbc.com",
@@ -180,7 +180,7 @@ for dom in ["https://feeds.finance.yahoo.com", "https://news.google.com", "https
     except Exception as ex:
         ROBOTS[dom] = {"http": "error", "detalle": str(ex)[:60]}
 
-# [TG15 Grupo C] (b) Respaldo crudo (antes de deduplicar)
+# [TG15] (b) Respaldo crudo (antes de deduplicar)
 campos_crudo = ["fuente", "familia", "ticker", "variante", "titulo", "resumen", "enlace", "fecha_utc", "etiqueta_usuario"]
 with open(f"{SALIDA}/{HOY}.noticias_crudas_26_activos.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.DictWriter(f, fieldnames=campos_crudo, extrasaction="ignore"); w.writeheader(); w.writerows(docs)

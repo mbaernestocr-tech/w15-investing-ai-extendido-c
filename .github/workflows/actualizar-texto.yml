@@ -1,4 +1,4 @@
-# [TG15 Grupo C] Foto diaria del módulo de texto: recolecta noticias y mensajes, recalcula la señal de texto, la regla de cuatro
+# [TG15] Foto diaria del módulo de texto: recolecta noticias y mensajes, recalcula la señal de texto, la regla de cuatro
 # señales, los modelos del curso y el clustering de carteras, valida los contratos y SOLO si aprueban hace commit de tg15/data/.
 # Cada ejecución agrega un día a tg15/data/historial_senal_texto.csv: es el registro para la validación prospectiva.
 # Sin secretos: el correo de SEC EDGAR va en la variable de repositorio SEC_CONTACTO (opcional; si falta, la fuente se omite).

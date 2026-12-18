@@ -1,4 +1,4 @@
-TG15 Grupo C · Misión 2 · señal de texto · ejecutado 2026-12-09 22:25 UTC
+TG15 · Misión 2 · señal de texto · ejecutado 2026-12-09 22:25 UTC
 Etiquetados 593 | entrenamiento 415 (22-Sep a 09-Dec) | prueba 178 (09-Dec a 09-Dec)
 Tasa base alcista: entrenamiento 0.778 | prueba 0.691 | solo-activo AUC 0.481
 Con palabras del activo:

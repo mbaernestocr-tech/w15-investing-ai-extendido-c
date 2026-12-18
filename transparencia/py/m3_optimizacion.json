@@ -1,12 +1,12 @@
 {
  "contrato": "investing-ai-transparencia/1.0",
- "origen": "TG14 Grupo C · Misión 3",
+ "origen": "TG14 · Misión 3",
  "corte": "2026-11-19",
  "aviso": "Material educativo. No es asesoría de inversión. Explicar un modelo no demuestra que acierte.",
  "fichas": [
   {
    "id": "maxsharpe_grupo_t30",
-   "nombre": "Portafolio del Grupo C (11 activos) · máximo Sharpe, tope 30%",
+   "nombre": "Portafolio del sistema (11 activos) · máximo Sharpe, tope 30%",
    "familia": "optimizacion",
    "metrica": {
     "nombre": "Sharpe fuera de muestra",
@@ -22,7 +22,7 @@
   },
   {
    "id": "maxsharpe_grupo_t20",
-   "nombre": "Portafolio del Grupo C (11 activos) · máximo Sharpe, tope 20%",
+   "nombre": "Portafolio del sistema (11 activos) · máximo Sharpe, tope 20%",
    "familia": "optimizacion",
    "metrica": {
     "nombre": "Sharpe fuera de muestra",
@@ -38,7 +38,7 @@
   },
   {
    "id": "maxsharpe_grupo_t40",
-   "nombre": "Portafolio del Grupo C (11 activos) · máximo Sharpe, tope 40%",
+   "nombre": "Portafolio del sistema (11 activos) · máximo Sharpe, tope 40%",
    "familia": "optimizacion",
    "metrica": {
     "nombre": "Sharpe fuera de muestra",
@@ -56,7 +56,7 @@
  "optimizacion": [
   {
    "id": "maxsharpe_grupo_t30",
-   "nombre": "Portafolio del Grupo C · máximo Sharpe (tope 30%)",
+   "nombre": "Portafolio del sistema · máximo Sharpe (tope 30%)",
    "tope_pct": 30,
    "ventana": "756 sesiones",
    "sharpe": 2.2219,
@@ -231,7 +231,7 @@
   },
   {
    "id": "maxsharpe_grupo_t20",
-   "nombre": "Portafolio del Grupo C · máximo Sharpe (tope 20%)",
+   "nombre": "Portafolio del sistema · máximo Sharpe (tope 20%)",
    "tope_pct": 20,
    "ventana": "756 sesiones",
    "sharpe": 2.1421,
@@ -384,7 +384,7 @@
   },
   {
    "id": "maxsharpe_grupo_t40",
-   "nombre": "Portafolio del Grupo C · máximo Sharpe (tope 40%)",
+   "nombre": "Portafolio del sistema · máximo Sharpe (tope 40%)",
    "tope_pct": 40,
    "ventana": "756 sesiones",
    "sharpe": 2.242,

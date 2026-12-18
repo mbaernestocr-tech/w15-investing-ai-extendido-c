@@ -1,4 +1,4 @@
-/* Noticias y calidad (noticias.html) — [TG15 Grupo C] Misión 1.
+/* Noticias y calidad (noticias.html) — [TG15] Misión 1.
    Lee tg15/data/11_noticias_calidad.json (lo escribe tg15/py/m1_calidad_noticias.py) y muestra: documentos por fuente,
    fuentes que fallaron (con su registro), la comparación de deduplicación (título exacto frente a coseno > 0,9) con
    ejemplos, y la tabla por activo con documentos, fuentes, % de repetición, % de los últimos 7 días y «baja confianza». */

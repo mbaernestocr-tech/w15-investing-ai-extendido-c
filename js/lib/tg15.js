@@ -1,4 +1,4 @@
-/* js/lib/tg15.js — [TG15 Grupo C] utilidades comunes de los módulos del Tema 15 y de los modelos del curso.
+/* js/lib/tg15.js — [TG15] utilidades comunes de los módulos del Tema 15 y de los modelos del curso.
    Lee los contratos de tg15/data/ (los escribe Python: tg15/py/), arma tablas y gráficos SVG accesibles (siempre con
    texto alternativo y con palabra además del color) y descarga reportes. Funciones puras + formato dual (Node y navegador). */
 (function (global) {

@@ -1,4 +1,4 @@
-/* js/lib/clustering_carteras_core.js — [TG15 Grupo C] tomado del laboratorio 14 del Prof. Ernesto D. Cancho-Rodríguez
+/* js/lib/clustering_carteras_core.js — [TG15] tomado del laboratorio 14 del Prof. Ernesto D. Cancho-Rodríguez
    (repositorio mineria-textos-bursatil-dm-lab14, docs/js/clustering_core.js, CC BY 4.0). Cambios del grupo: se registra
    también como EIALib.clusteringCarteras para el sitio y se conserva «peso_dos_mayores» (modificación b de la Misión 4).
    Núcleo de clustering de carteras (JavaScript puro, sin dependencias).

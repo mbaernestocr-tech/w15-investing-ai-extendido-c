@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[TG15 Grupo C] Misión 3 · Señal de texto en la recomendación y modelos del curso (Temas 9 a 15) para el sitio.
+"""[TG15] Misión 3 · Señal de texto en la recomendación y modelos del curso (Temas 9 a 15) para el sitio.
 
 Parte A (regla de cuatro señales, Guía 5 §15.2.4):
   señales 1 a 3 del sistema: consenso de los 18 clasificadores (05), regresión a 30 sesiones (06) y tendencia de 1 mes (10);
@@ -39,7 +39,7 @@ meta, cierres = leer("meta.json"), leer("cierres_historicos.json")
 univ = leer("01_universo_tickers.json")
 texto = json.load(open(SALIDA / "12_senal_texto.json", encoding="utf-8"))
 ahora = datetime.now(timezone.utc)
-log = [f"TG15 Grupo C · Misión 3 · ejecutado {ahora:%Y-%m-%d %H:%M} UTC · datos del sistema al {meta.get('fecha_corte')} · señal de texto del {texto['fecha']}"]
+log = [f"TG15 · Misión 3 · ejecutado {ahora:%Y-%m-%d %H:%M} UTC · datos del sistema al {meta.get('fecha_corte')} · señal de texto del {texto['fecha']}"]
 
 # ───────────── Parte A: cuatro señales ─────────────
 d10 = {a["ticker"]: a for a in c10}

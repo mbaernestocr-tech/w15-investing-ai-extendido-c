@@ -110,7 +110,7 @@ test("los diccionarios no contienen cifras de datos (R-DAT-03): solo nombres pro
     /WCAG 2\.2/g, /390 px/g, /Alt\+Shift\+\w/g, /\(1 \+ [^)]+\)/g]; // la fórmula de la verificación de P04
   // Nombres que vienen de la guía o de los datos (el título de Regresión es el nombre del módulo en la guía)
   const exentas = k => k.startsWith("datos.") || k.startsWith("_meta") || k === "nav.regresion" || k === "regresion.titulo" || /\.titulo_pagina$/.test(k)
-    // [TG15 Grupo C] Los módulos del Tema 15 y de los modelos del curso nombran parámetros y umbrales de MÉTODO (corte 0,5, K = 3,
+    // [TG15] Los módulos del Tema 15 y de los modelos del curso nombran parámetros y umbrales de MÉTODO (corte 0,5, K = 3,
     // 30 sesiones, 2 000 barajadas, umbrales de la Guía 5); las cifras de datos llegan siempre del JSON como {parámetros}
     || /^(noticias|senal_texto|clustering_carteras|modelos_curso|clustering_activos|series_tiempo|grafo_correlacion)\./.test(k);
   const malos = [];

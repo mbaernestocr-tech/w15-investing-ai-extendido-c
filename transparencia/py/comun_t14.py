@@ -28,11 +28,11 @@ def argumentos(defecto):
     return [x.strip().upper() for x in t.split(",") if x.strip()]
 
 
-RESPALDOS = {"BAP": "26.11.26.BAP_OHLCV_ajustado_respaldo_2010-01-04_2026-11-19.csv"}  # [TG14 Grupo C] activo extra del TG13
+RESPALDOS = {"BAP": "26.11.26.BAP_OHLCV_ajustado_respaldo_2010-01-04_2026-11-19.csv"}  # [TG14] activo extra del TG13
 
 
 def _agregar_respaldos(tablas, carpeta, faltan):
-    """[TG14 Grupo C] Agrega a las 4 tablas los activos que no están en los CSV del curso y tienen CSV de respaldo
+    """[TG14] Agrega a las 4 tablas los activos que no están en los CSV del curso y tienen CSV de respaldo
     (OHLCV ajustado, misma fuente Yahoo Finance, guardado en el TG13). Devuelve los que siguen faltando."""
     for t in list(faltan):
         ruta = os.path.join(carpeta, RESPALDOS.get(t, "-"))
@@ -170,7 +170,7 @@ def shapley_sharpe(mu, cov, tope=0.30):
 
 
 def huellas_datos():
-    """[TG14 Grupo C] SHA-256 de los CSV de datos usados (auditoría)."""
+    """[TG14] SHA-256 de los CSV de datos usados (auditoría)."""
     aqui = os.path.dirname(os.path.abspath(__file__))
     out = []
     for nombre in list(ARCH.values()) + list(RESPALDOS.values()):
@@ -183,7 +183,7 @@ def huellas_datos():
 
 
 def shap_lineal(modelo_pipeline, X_ref, X):
-    """[TG14 Grupo C] SHAP exacto de un modelo lineal (variables independientes): phi_j = w_j (x_j − E[x_j]).
+    """[TG14] SHAP exacto de un modelo lineal (variables independientes): phi_j = w_j (x_j − E[x_j]).
     Para una tubería StandardScaler + lineal trabaja en el espacio escalado. Devuelve (phi, base) en la salida del
     modelo lineal (log-odds en la logística, unidades del objetivo en la regresión)."""
     esc, lin = modelo_pipeline[0], modelo_pipeline[-1]

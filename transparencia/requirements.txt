@@ -1,4 +1,4 @@
-# Entorno del TG14 (Grupo C): mismas versiones de referencia de la especificación (Python 3.10)
+# Entorno del TG14 (el sistema): mismas versiones de referencia de la especificación (Python 3.10)
 numpy==1.26.4
 pandas==2.2.3
 scipy==1.15.3

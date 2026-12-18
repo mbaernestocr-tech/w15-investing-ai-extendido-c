@@ -13,7 +13,7 @@ export const paginas = [
 ];
 /** Páginas de soporte, de la iteración 2 (Spec W13 G.4) y de la versión final (W14): también pasan axe. */
 export const paginasSoporte = ['configuracion', 'activo', 'comparador', 'ordenes', 'perfil', 'ayuda', 'acerca', 'recomendaciones',
-  // [TG15 Grupo C] páginas nuevas (axe en ambos modos)
+  // [TG15] páginas nuevas (axe en ambos modos)
   'noticias', 'senal_texto', 'clustering_carteras', 'modelos_curso', 'clustering_activos', 'series_tiempo', 'grafo_correlacion'];
 
 export async function faltaArchivo(nombre) {

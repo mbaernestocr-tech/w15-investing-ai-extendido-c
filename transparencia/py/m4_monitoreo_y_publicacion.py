@@ -3,7 +3,7 @@
 Uso: python m4_monitoreo_y_publicacion.py BVN,SCCO,AAPL     (el primero es el activo principal del semáforo)
 Salidas: investing_ai_transparencia.json, predicciones_log.jsonl, registro_modelos.jsonl, semaforo.json, historial_predicciones.json
 
-Cambios del Grupo C (marcados con [TG14 Grupo C]):
+Cambios de la versión extendida (marcados con [TG14]):
  (a) monitorea 3 activos del grupo: BVN (principal), SCCO y AAPL;
  (b) umbral calibrado con el percentil 90 además del 95, y comparación de falsas alarmas y degradaciones sin alarma;
  (c) registra las predicciones del módulo de Clasificación con la versión del modelo (la misma de su ficha), sus variables,
@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from comun_t14 import *
 from validar_contrato_transparencia import validar
 
-activos = argumentos("BVN,SCCO,AAPL")                                   # [TG14 Grupo C] (a)
+activos = argumentos("BVN,SCCO,AAPL")                                   # [TG14] (a)
 tablas = cargar(activos)
 REGLA = ("ROJO: 3 o más variables sobre su umbral calibrado o habilidad Brier <= 0 en el último trimestre etiquetado; "
          "ÁMBAR: 1 o 2 variables sobre su umbral; VERDE: ninguna. Umbral de cada variable: percentil 95 del PSI de los "
@@ -41,7 +41,7 @@ def monitorear(t):
     version = huella(f"vol_{t}" + str(m.get_params()) + huella(pd.util.hash_pandas_object(X, index=True).values.tobytes()))[:12]
     q_ent = ent.index.to_period("Q")
     psi_ent = pd.DataFrame({v: {str(q): psi(ent[v], ent[v][q_ent == q]) for q in sorted(set(q_ent)) if (q_ent == q).sum() >= 40} for v in VARS})
-    u95, u90 = psi_ent.quantile(0.95), psi_ent.quantile(0.90)                # [TG14 Grupo C] (b)
+    u95, u90 = psi_ent.quantile(0.95), psi_ent.quantile(0.90)                # [TG14] (b)
     ult = X.dropna().iloc[-63:]
     estado_v = []
     for v in VARS:
@@ -87,7 +87,7 @@ for t in activos:
     mon, m, X, VARS, version = monitorear(t)
     monitoreos.append(mon); modelos[t] = (m, X, VARS, version)
 
-# [TG14 Grupo C] (c) registro de predicciones del módulo de Clasificación, con cadena de huellas
+# [TG14] (c) registro de predicciones del módulo de Clasificación, con cadena de huellas
 os.makedirs("modelos", exist_ok=True)
 huellas_modelos, registros, previo = [], [], "0" * 64
 
@@ -148,7 +148,7 @@ with open("predicciones_log_alterado_prueba.jsonl", "w", encoding="utf-8") as f:
         f.write(json.dumps(reg, ensure_ascii=False) + "\n")
 
 # unir las misiones
-union = {"contrato": CONTRATO, "origen": f"TG14 Grupo C (monitoreo: {', '.join(activos)})", "corte": str(modelos[activos[0]][1].dropna().index[-1].date()),
+union = {"contrato": CONTRATO, "origen": f"TG14 (monitoreo: {', '.join(activos)})", "corte": str(modelos[activos[0]][1].dropna().index[-1].date()),
          "aviso": AVISO, "fichas": [], "explicaciones": [], "optimizacion": []}
 for archivo in ("m1_clasificacion.json", "m2_regresion.json", "m3_optimizacion.json"):
     if os.path.exists(archivo):
@@ -161,7 +161,7 @@ principal = monitoreos[0]
 union["monitoreo"] = {"estado": principal["estado"], "activo": principal["activo"], "regla": REGLA, "variables": principal["variables"],
                       "trimestres": principal["trimestres"], "lectura": principal["lectura"], "retraso_etiquetas": "22 sesiones",
                       "activos": monitoreos}
-# [TG14 Grupo C] recomendaciones del TG13 y contradicciones con el Optimizador
+# [TG14] recomendaciones del TG13 y contradicciones con el Optimizador
 recs = pd.read_csv("tg13_recomendaciones_5_sesiones.csv")
 opt = union["optimizacion"][0] if union["optimizacion"] else None
 pesos = {a["activo"]: a["peso_pct"] for a in opt["activos"]} if opt else {}
@@ -176,7 +176,7 @@ for _, rr in recs.iterrows():
                                                 "5 sesiones? (ranking entre 10 activos, AUC 0,50: indistinguible del azar). Optimizador: ¿qué mezcla tuvo el "
                                                 "mejor retorno por unidad de riesgo en los últimos 3 años? (pesa la baja volatilidad y la baja correlación). "
                                                 "Ninguna de las dos es una orden de compra o venta.")})
-union["recomendaciones"] = {"fuente": "TG13 Grupo C · Misión 4 (corte 19-nov-2026, horizonte 5 sesiones)", "auc_ranking": 0.500,
+union["recomendaciones"] = {"fuente": "TG13 · Misión 4 (corte 19-nov-2026, horizonte 5 sesiones)", "auc_ranking": 0.500,
                             "aviso": "La selección no se distingue del azar (AUC de ranking 0,50 en walk-forward). No es asesoría de inversión.",
                             "items": [{"activo": rr["activo"], "nombre": rr["nombre"], "senal": rr["señal"], "p_conjunto": float(rr["Conjunto"])} for _, rr in recs.iterrows()],
                             "contradicciones": contradicciones}
@@ -192,7 +192,7 @@ errores = validar(union)
 if errores or not reprod or not detecta:
     print("El contrato NO pasa la validación:", errores[:10], "| reproducción:", reprod, "| alteración detectada:", detecta); sys.exit(1)
 guardar("investing_ai_transparencia.json", union)
-# [TG14 Grupo C] artefactos para el sitio y el flujo
+# [TG14] artefactos para el sitio y el flujo
 ahora = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 guardar("semaforo.json", {"generado": ahora, "corte": union["corte"], "regla": REGLA,
                           "activos": [{"activo": x["activo"], "estado": x["estado"], "ultimo_trimestre": x["ultimo_trimestre"]} for x in monitoreos],

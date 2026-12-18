@@ -1,4 +1,4 @@
-# [TG15 Grupo C] Dependencias del módulo de texto y de los modelos del curso (versiones fijas)
+# [TG15] Dependencias del módulo de texto y de los modelos del curso (versiones fijas)
 feedparser==6.0.12
 requests==2.32.5
 vaderSentiment==3.3.2

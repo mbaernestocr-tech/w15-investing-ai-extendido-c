@@ -1,4 +1,4 @@
-// [TG15 Grupo C] Pruebas de los módulos del Tema 15: clustering de carteras (JavaScript = Python), regla de cuatro señales
+// [TG15] Pruebas de los módulos del Tema 15: clustering de carteras (JavaScript = Python), regla de cuatro señales
 // (JavaScript = Python), lecturas por umbral, reporte descargable, fuentes con fallas y contratos 11 a 15.
 import test from "node:test";
 import assert from "node:assert/strict";

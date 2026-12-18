@@ -2,7 +2,7 @@
  "version": "1.0",
  "fecha_generacion": "2026-12-18",
  "generado_utc": "2026-12-18T02:43:53.779786+00:00",
- "descripcion": "Calidad de las noticias por activo (TG15 Grupo C, Misión 1). Foto del día; no es un tablero en vivo.",
+ "descripcion": "Calidad de las noticias por activo (TG15, Misión 1). Foto del día; no es un tablero en vivo.",
  "fuentes": {
   "StockTwits": 765,
   "Google News RSS": 589,

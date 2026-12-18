@@ -1,5 +1,5 @@
 /* Modelos del curso (modelos_curso.html, clustering_activos.html, series_tiempo.html, grafo_correlacion.html)
-   [TG15 Grupo C] Misión 3, Parte B. Un mismo archivo para las cuatro páginas: cada una registra su módulo según
+   [TG15] Misión 3, Parte B. Un mismo archivo para las cuatro páginas: cada una registra su módulo según
    document.body.dataset.page. Lee tg15/data/15_modelos_curso.json (tg15/py/m3_integrar_y_desplegar.py): cada modelo trae su
    método, su prueba y su referencia ingenua, y la página dice si la supera o no. */
 (function (global) {

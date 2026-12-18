@@ -1,4 +1,4 @@
-/* Clustering de carteras (clustering_carteras.html) — [TG15 Grupo C] Misión 4.
+/* Clustering de carteras (clustering_carteras.html) — [TG15] Misión 4.
    Lista las carteras que el sistema ya genera (Conservador, Moderado y Agresivo del archivo 08; Markowitz de máximo Sharpe
    del 07) más (a) una quinta cartera de pesos iguales sobre los 26 activos, y deja armar otra. «Enviar al módulo de
    clustering» calcula en el navegador, con 04_matriz_correlacion_covarianza.json, la distancia de correlación, el

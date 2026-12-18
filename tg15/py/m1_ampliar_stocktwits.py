@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Amplía las etiquetas reales de StockTwits (Bullish/Bearish puestas por el autor) paginando hacia atrás: 4 páginas por activo.
 Salida: CSV con id, ticker, texto, etiqueta, fecha. Uso: python m1_ampliar_stocktwits.py <carpeta_salida> <prefijo yy.mm.dd>
-[TG15 Grupo C] Script del docente sin cambios de lógica; solo se renombró para la carpeta py/."""
+[TG15] Script del docente sin cambios de lógica; solo se renombró para la carpeta py/."""
 import csv, html, json, sys, time, urllib.request
 import requests
 

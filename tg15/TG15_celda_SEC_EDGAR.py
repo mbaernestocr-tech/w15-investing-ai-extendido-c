@@ -1,4 +1,4 @@
-# TG15 Grupo C · Fuente nueva SEC EDGAR (Misión 1, modificación a). Pegue esta celda en Colab y ejecútela.
+# TG15 · Fuente nueva SEC EDGAR (Misión 1, modificación a). Pegue esta celda en Colab y ejecútela.
 # Descarga las presentaciones recientes de las 12 empresas del universo con la API oficial data.sec.gov.
 # El correo solo va en la cabecera User-Agent (lo exige la política de acceso de la SEC) y NO se guarda en el CSV.
 import requests, time, csv, json

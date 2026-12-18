@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[TG15 Grupo C] Validador de los contratos nuevos del Tema 15 (tg15/data/): 11, 12, 13, 14 y 15.
+"""[TG15] Validador de los contratos nuevos del Tema 15 (tg15/data/): 11, 12, 13, 14 y 15.
 
 Revisa estructura, tipos, rangos (probabilidades entre 0 y 1, porcentajes entre 0 y 100), que no haya cifras imposibles,
 que los activos sean los 26 del universo, que la recomendación sea solo SUBE o BAJA y que el texto no prometa predicción.

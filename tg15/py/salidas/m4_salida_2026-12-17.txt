@@ -1,4 +1,4 @@
-TG15 Grupo C · Misión 4 · clustering de carteras · ejecutado 2026-12-17 03:34 UTC · datos al 2026-12-16
+TG15 · Misión 4 · clustering de carteras · ejecutado 2026-12-17 03:34 UTC · datos al 2026-12-16
                 cartera  corte  activos  grupos    ENC  mayor  dos_mayores    DR  corr  cofen  silueta
             Conservador    0.3       12      10  7.431  0.195        0.390 2.206 0.151  0.912    0.160
             Conservador    0.5       12       7  5.348  0.252        0.486 2.206 0.151  0.912    0.202

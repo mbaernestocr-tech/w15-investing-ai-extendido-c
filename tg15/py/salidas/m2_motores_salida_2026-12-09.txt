@@ -1,4 +1,4 @@
-TG15 Grupo C · Misión 2 · motores de sentimiento · ejecutado 2026-12-09 22:22 UTC
+TG15 · Misión 2 · motores de sentimiento · ejecutado 2026-12-09 22:22 UTC
 Etiquetados: 593 | tasa base: 0.752 | dispositivo: GPU
         motor                             nombre  cobertura  exactitud_balanceada  exactitud  F1_macro  segundos  ms_por_mensaje
         vader                              VADER      0.686                 0.621      0.690     0.608       0.1            0.19

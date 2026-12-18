@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""[TG15 Grupo C] Misión 4 · Clustering de carteras: referencia en Python y contrato 13_clustering_carteras.json.
+"""[TG15] Misión 4 · Clustering de carteras: referencia en Python y contrato 13_clustering_carteras.json.
 
 Carteras que el sistema ya genera: Conservador, Moderado y Agresivo (08) y Markowitz de máximo Sharpe (07).
 (a) Quinta cartera: pesos iguales sobre los 26 activos.
@@ -92,7 +92,7 @@ for n in carteras:
         m = resultado[n][str(c)]
         filas.append({"cartera": n, "corte": c, "activos": m["activos"], "grupos": m["grupos"], "ENC": m["ENC"], "mayor": m["peso_mayor_grupo"],
                       "dos_mayores": m["peso_dos_mayores"], "DR": m["DR"], "corr": m["corr_media_pond"], "cofen": m["cofenetica"], "silueta": m["silueta"]})
-txt = "\n".join([f"TG15 Grupo C · Misión 4 · clustering de carteras · ejecutado {ahora:%Y-%m-%d %H:%M} UTC · datos al {meta.get('fecha_corte')}",
+txt = "\n".join([f"TG15 · Misión 4 · clustering de carteras · ejecutado {ahora:%Y-%m-%d %H:%M} UTC · datos al {meta.get('fecha_corte')}",
                  pd.DataFrame(filas).round(3).to_string(index=False),
                  f"Más concentrada (ENC, corte 0,5, carteras del sistema): {mas_conc}",
                  f"Más parecidas: {casi_iguales}"])

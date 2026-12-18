@@ -1,4 +1,4 @@
-/* Módulo Historial de predicciones (historial.html) — TG14 Grupo C, función M del catálogo («historial de predicciones»).
+/* Módulo Historial de predicciones (historial.html) — TG14, función M del catálogo («historial de predicciones»).
    Lee transparencia/data/historial_predicciones.json, que escribe la Misión 4 con cada predicción del módulo de
    Clasificación (variables, probabilidad, razones, versión y huella del modelo) encadenada con SHA-256. El navegador
    recalcula la cadena y dice si está íntegra o en qué registro se rompe (criterio M-03). Exporta a CSV (M-04). */

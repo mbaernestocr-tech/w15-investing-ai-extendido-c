@@ -1,5 +1,5 @@
 /* Ernesto Investing AI — ÚNICA hoja de estilos del sitio (R-INT-10).
-   Base S13 del profesor (CC BY 4.0), ampliada por el Equipo A. Orden: tokens · base · shell · componentes ·
+   Base S13 del profesor (CC BY 4.0), ampliada por el sistema. Orden: tokens · base · shell · componentes ·
    módulos · preferencias de accesibilidad. Los colores se definen SOLO aquí: los gráficos los leen con
    EIA.coloresGrafico(). tests/unit/nucleo.css.test.mjs comprueba el contraste de estos tokens. */
 
@@ -871,7 +871,7 @@ details.faq { border-top: 1px solid var(--bd); padding: .5rem 0; }
 details.faq > summary { font-weight: 600; min-height: 2.25rem; display: flex; align-items: center; }
 details.faq > p { margin: .4rem 0 0; }
 
-/* ───────────── [TG14 Grupo C] Explicabilidad e Historial ───────────── */
+/* ───────────── [TG14] Explicabilidad e Historial ───────────── */
 .pestanas { display: flex; flex-wrap: wrap; gap: .35rem; margin: 1rem 0 .5rem; }
 .pestanas [role="tab"] { border-radius: 8px 8px 0 0; }
 [role="tabpanel"]:focus-visible { outline: 3px solid var(--ac); outline-offset: 2px; }
@@ -894,7 +894,7 @@ details.faq > p { margin: .4rem 0 0; }
 .lista-def dt { font-weight: 600; margin-top: .6rem; }
 .lista-def dd { margin: .2rem 0 0; overflow-wrap: anywhere; }
 
-/* ───────────── [TG15 Grupo C] Minería de textos, clustering de carteras y modelos del curso ───────────── */
+/* ───────────── [TG15] Minería de textos, clustering de carteras y modelos del curso ───────────── */
 .tg15-svg { display: block; height: auto; margin: .5rem 0; font: inherit; }
 .tg15-svg .tg15-eti { font-size: 12px; fill: var(--fg, currentColor); }
 .tg15-svg .tg15-val { font-size: 12px; fill: var(--mut); }

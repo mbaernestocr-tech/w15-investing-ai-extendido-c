@@ -1,12 +1,12 @@
-# Capa de transparencia · TG14 · Grupo C
+# Capa de transparencia · TG14
 
 Trabajo Grupal del Tema 14 de Minería de Datos (FISI-UNMSM, 2026-II). Explica los modelos de **clasificación**, **regresión** y
-**optimización** del portafolio del Grupo C, monitorea su deriva y su desempeño, y deja una auditoría reproducible.
+**optimización** del portafolio del sistema, monitorea su deriva y su desempeño, y deja una auditoría reproducible.
 Nada de esto es asesoría de inversión: explicar un modelo no demuestra que acierte.
 
 | Carpeta o archivo | Qué es |
 |---|---|
-| `py/` | Misiones m1 a m4 modificadas por el grupo (cambios marcados con `[TG14 Grupo C]`), el validador, los 4 CSV del curso y el respaldo de BAP |
+| `py/` | Misiones m1 a m4 modificadas por el grupo (cambios marcados con `[TG14]`), el validador, los 4 CSV del curso y el respaldo de BAP |
 | `py/salidas/` | Una salida `.txt` con fecha por ejecución, más el control con los scripts originales del docente |
 | `data/` | Lo que lee el sitio: `investing_ai_transparencia.json` (contrato 1.0), `historial_predicciones.json`, `semaforo.json`, registros JSONL |
 | `CRITERIOS_ACEPTACION.md` | Criterios escritos antes de programar |

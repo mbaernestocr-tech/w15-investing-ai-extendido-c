@@ -1,4 +1,4 @@
-# TG14 · Grupo C · Criterios de aceptación
+# TG14 · Criterios de aceptación
 
 Escritos antes de programar, como pide la especificación del Trabajo Grupal del Tema 14 (sección 3, «Completamiento»).
 Cada criterio dice cómo se comprueba. Fecha: 4-dic-2026.

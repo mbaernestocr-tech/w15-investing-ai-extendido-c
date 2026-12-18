@@ -1,4 +1,4 @@
-# TG14 · Grupo C · Regenera las cuatro misiones, valida el contrato de transparencia y publica el sitio en GitHub Pages.
+# TG14 · Regenera las cuatro misiones, valida el contrato de transparencia y publica el sitio en GitHub Pages.
 # Publica SOLO si el validador aprueba (criterio O-11). Permisos mínimos, acciones fijadas por SHA, sin secretos propios.
 name: Publicar transparencia
 on:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   # Cuando el flujo diario de la base actualiza data_real/, se vuelve a publicar el sitio con esos datos
   workflow_run:
-    workflows: ["Actualizar datos reales", "Actualizar señal de texto"]  # [TG15 Grupo C] + foto diaria del texto
+    workflows: ["Actualizar datos reales", "Actualizar señal de texto"]  # [TG15] + foto diaria del texto
     types: [completed]
     branches: [main]
 permissions:
@@ -33,7 +33,7 @@ jobs:
         run: python -m pip install -r transparencia/requirements.txt
       - name: Guardar el semáforo publicado antes (para detectar el paso a ROJO)
         run: cp transparencia/data/semaforo.json /tmp/semaforo_anterior.json
-      - name: Misiones 1 a 4 (activos del Grupo C)
+      - name: Misiones 1 a 4 (activos del sistema)
         working-directory: transparencia/py
         run: |
           set -euo pipefail
@@ -65,7 +65,7 @@ jobs:
                   print(f"::warning title=Semáforo en ROJO::{a['activo']} sigue en ROJO")
           open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write("\n".join(lineas) + "\n")
           PY
-      - name: "[TG15 Grupo C] Validar los contratos del Tema 15 (si falla, no se publica nada)"
+      - name: "[TG15] Validar los contratos del Tema 15 (si falla, no se publica nada)"
         run: python tg15/py/validar_contratos_tg15.py
       - name: Armar el sitio
         run: |

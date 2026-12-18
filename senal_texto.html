@@ -21,12 +21,12 @@
 <script src="js/lib/tg15.js"></script>
 <script src="js/common.js"></script>
 <main>
-<!-- [TG15 Grupo C] Misión 2 (motores y señal) y Misión 3, Parte A (cuatro señales) -->
+<!-- [TG15] Misión 2 (motores y señal) y Misión 3, Parte A (cuatro señales) -->
 <h1 data-i18n="senal_texto.titulo">Señal de texto y recomendación con cuatro señales</h1>
 <p class="sub" data-i18n="senal_texto.sub">Probabilidad de que lo escrito sobre cada activo sea alcista, cuánto vale como señal y qué cambia en la recomendación.</p>
 <p class="aviso" role="note"></p><!-- hueco del aviso: lo llena js/common.js según el modo -->
 <p id="fuente" class="mut"></p>
-<label class="casilla"><input type="checkbox" id="solo-grupo"> <span data-i18n="senal_texto.solo_grupo">Solo los activos del Grupo C</span></label>
+<label class="casilla"><input type="checkbox" id="solo-grupo"> <span data-i18n="senal_texto.solo_grupo">Solo los activos del módulo</span></label>
 <section class="card ficha-modelo" aria-labelledby="h-ficha"><h2 id="h-ficha" data-i18n="senal_texto.h_ficha">Ficha del modelo de texto</h2><div id="ficha-texto" class="reserva"></div><div id="variantes"></div></section>
 <section class="card" aria-labelledby="h-motores"><h2 id="h-motores" data-i18n="senal_texto.h_motores">Cinco motores de sentimiento contra la etiqueta del autor</h2><div id="motores"></div></section>
 <section class="card" aria-labelledby="h-senal"><h2 id="h-senal" data-i18n="senal_texto.h_senal">Señal de texto por activo</h2><p class="mut" data-i18n="senal_texto.senal_ayuda">Cada barra parte de la mediana del universo (la referencia ingenua). ▲ arriba de la mediana vota SUBE; ▼ debajo vota BAJA.</p><div id="barras-senal"></div><h3 data-i18n="senal_texto.h_k">Sensibilidad al encogimiento K</h3><div id="sens-k"></div></section>
